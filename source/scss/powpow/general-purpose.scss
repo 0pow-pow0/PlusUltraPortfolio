@@ -340,3 +340,38 @@ Telefono
 .main-nav .lang-slider {
     display: block !important;
 }
+
+/* TAG progetto - contenitore rotondeggiante */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tag:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+.tag--unity   { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+.tag--csharp  { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+.tag--unreal  { background: #dbeafe; color: #1e3a8a; border-color: #bfdbfe; }
+.tag--mobile  { background: #fce7f3; color: #9d174d; border-color: #fbcfe8; }
+.tag--solo    { background: #e0e7ff; color: #3730a3; border-color: #a5b4fc; }
+.tag--time    { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+.tag--other   { background: #f1f5f9; color: #64748b; border-color: #cbd5e1; }
