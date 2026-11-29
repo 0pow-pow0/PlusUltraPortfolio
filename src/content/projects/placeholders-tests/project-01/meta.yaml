@@ -1,0 +1,29 @@
+# ESEMPIO COMPLETO: copia questa cartella per creare un nuovo progetto.
+# Dati comuni a tutte le lingue. I testi stanno in en.md e it.md.
+
+order: 1                 # posizione nella libreria (più basso = prima)
+status: hidden        # published | hidden | draft
+category: games          # un id da src/data/categories.yaml
+color: "#e60012"         # colore della card e della pagina
+# Immagini (percorsi relativi a questo file):
+#   card   → OBBLIGATORIA, copertina della card in homepage (verticale 3:4)
+#   header → facoltativa, immagine accanto alla sinossi nella pagina; se manca si usa "card"
+images:
+  card: ./images/screen-01.svg
+  header: ./images/screen-02.svg
+tags: [Unity, C#, Game design]
+year: 2025
+
+# Durata dello sviluppo: unit può essere days, weeks, months, years.
+# Viene tradotta in automatico ("3 months" / "3 mesi").
+duration:
+  value: 3
+  unit: months
+
+team: 4                  # persone nel team (1 = progetto in solitaria)
+
+# Pulsanti nell'intestazione della pagina: compaiono solo quelli compilati
+links:
+  youtube: https://youtu.be/emCoEQgMcp8
+  github: https://github.com/
+  demo: https://example.com

@@ -1,0 +1,32 @@
+@startuml
+
+!theme mars
+
+enum EventableState <<enumeration>> {
+    PENDING   | Default state: the asset has been created and it's waiting the Sequencer.
+    START     | OnStart() called, one-frame state.
+    UPDATE    | Executing: Update() called every frame.
+    QUIT      | Trigger for the Sequencer to proceed to the next state.
+    ENDED     | OnEnd() completed, the eventable has ended its life cycle.
+}
+
+class Eventable <<abstract>>
+{
+    +EventableState state 
+    +OnStart() void | Called by the Sequencer
+    +Update() void | Called by the Sequencer
+    +OnEnd() void  | Called by the Sequencer
+}
+
+note right of Eventable
+    Why did i use a ScriptableObject?
+    - Built-in compatibility with Inspector → I can drag 'n drop in Inspector
+    - The script that inherits can build its own parameters and behaviours. 
+    - Zero dependency from Scene / GameObject
+    - Reusable by multiple Sequencer / contexts
+
+end note
+
+Eventable *-- EventableState
+
+@enduml

@@ -1,0 +1,130 @@
+<style>
+.boxRed {
+    BackgroundColor #FCA3A3
+    LineColor #EC94A4
+}
+
+.boxOrange {
+    BackgroundColor #FCC6A3
+    LineColor #ECB7A4
+}
+
+.boxYellow {
+    BackgroundColor #FCEFA3
+    LineColor #ECE0A4
+}
+
+.boxLime {
+    BackgroundColor #D4FCA3
+    LineColor #C4EDA4
+}
+
+.boxGreen {
+    BackgroundColor #A3FCAF
+    LineColor #93EDA8
+}
+
+.boxTurquoise {
+    BackgroundColor #A3FCE3
+    LineColor #93EDE4
+}
+
+.boxCyan {
+    BackgroundColor #A3E5FC
+    LineColor #93D6FD
+}
+
+.boxBlue {
+    BackgroundColor #A3ACFC
+    LineColor #939DFD
+}
+
+.boxIndigo {
+    BackgroundColor #B7A3FC
+    LineColor #A894FD
+}
+
+.boxViolet {
+    BackgroundColor #D4A3FC
+    LineColor #C594FD
+}
+
+.boxPink {
+    BackgroundColor #FCA3E8
+    LineColor #EC94E9
+}
+
+
+
+.boxDotted {
+    LineStyle 4
+    LineThickness 5
+    LineColor #312C45
+}
+
+.boxRedDotted {
+    BackgroundColor #FCA3A3
+    LineColor #312C45
+    LineStyle 4
+}
+
+.boxOrangeDotted {
+    BackgroundColor #FCC6A3
+    LineColor #312C45
+    LineStyle 4
+}
+
+.boxYellowDotted {
+    BackgroundColor #FCEFA3
+    LineColor #312C45
+    LineStyle 4
+}
+
+.boxLimeDotted {
+    BackgroundColor #D4FCA3
+    LineColor #312C45
+    LineStyle 4
+}
+
+.boxGreenDotted {
+    BackgroundColor #A3FCAF
+    LineColor #312C45
+    LineStyle 4
+}
+
+.boxTurquoiseDotted {
+    BackgroundColor #A3FCE3
+    LineColor #312C45
+    LineStyle 4
+}
+
+.boxCyanDotted {
+    BackgroundColor #A3E5FC
+    LineColor #312C45
+    LineStyle 4
+}
+
+.boxBlueDotted {
+    BackgroundColor #A3ACFC
+    LineColor #312C45
+    LineStyle 4
+}
+
+.boxIndigoDotted {
+    BackgroundColor #B7A3FC
+    LineColor #A894FD
+    LineStyle 4
+}
+
+.boxVioletDotted {
+    BackgroundColor #D4A3FC
+    LineColor #C594FD
+    LineStyle 4
+}
+
+.boxPinkDotted {
+    BackgroundColor #FCA3E8
+    LineColor #EC94E9
+    LineStyle 4
+}
+</style>

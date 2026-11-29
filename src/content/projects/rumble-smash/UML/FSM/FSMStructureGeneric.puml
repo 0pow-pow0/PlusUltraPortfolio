@@ -1,0 +1,42 @@
+@startuml
+
+scale 2 
+
+class "BaseState | template T" as BS
+{
+    + _d_stateName : string | State name, useful for debugging purposes.
+    + isActive : bool | Useful to check if a state is active, could also be checked with the "is" keyword and RTTI in the FSM.
+    + abstract StateEnter(FSM<T>) | Fired once during the switch.
+    + abstract StateUpdate(FSM<T>) | Fired every frame
+    + abstract StateExit(FSM<T>) | Fired once during the switch.
+    + virtual CanEnterState(FSM<T>) { return true; } : bool | Prevents switch from another state to this state if some conditions return false.
+}
+
+class "FSM | template T" as FSM
+{
+    + _currentState : BaseState<T>
+    + _preaviousState : BaseState<T>
+    + Update()
+    + SwitchState(BaseState<T>) : bool
+    + DirtySwitch(BaseState<T>) | Switches without executing StateEnter or StateExit.
+}
+
+class "PlayerFSM : MonoBehaviour" as PFSM
+{
+    - FSM<PlayerFSM> fsm = new();
+
+    + PlayerAttack playerAttack = new(); | Instantiate concrete states
+    
+    + Update() : void | Updates fsm
+}
+
+
+class "PlayerAttack : BaseState | template PlayerFSM" as PlayerAttack
+{
+}
+
+
+FSM o-- PFSM : Contains
+BS <|-- PlayerAttack : inherits
+
+@enduml

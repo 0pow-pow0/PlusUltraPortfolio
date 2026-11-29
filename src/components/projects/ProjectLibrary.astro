@@ -1,0 +1,218 @@
+---
+/**
+ * LIBRERIA PROGETTI in stile console: ricerca, tab delle categorie (L / R) e griglia.
+ * Le card sono generate qui come HTML vero; lo <script> in fondo si occupa
+ * solo di mostrarle/nasconderle quando cerchi o cambi categoria.
+ */
+import ProjectCard from './ProjectCard.astro';
+import { getLibraryProjects, getCategories } from '../../lib/projects';
+import { useTranslations, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const projects = await getLibraryProjects(lang);
+const tabs = [{ id: 'all', label: t.library.all }, ...(await getCategories(lang))];
+---
+
+<section id="projects" class="sec-red">
+  <h2>{t.library.title}</h2>
+
+  <div class="library" data-library>
+    <div class="panel">
+      <div class="top">
+        <label class="search">
+          <span aria-hidden="true">🔍</span>
+          <span class="sr-only">{t.library.searchPlaceholder}</span>
+          <input type="search" data-search-input placeholder={t.library.searchPlaceholder} />
+        </label>
+      </div>
+
+      <div class="tabs">
+        <button class="lr" type="button" data-prev aria-label={t.library.prevCategory}>L</button>
+        <div class="cats">
+          {tabs.map((tab, i) => (
+            <button
+              class:list={['cat', { on: i === 0 }]}
+              type="button"
+              data-cat={tab.id}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >
+              {tab.label}<em data-count></em>
+            </button>
+          ))}
+        </div>
+        <button class="lr next" type="button" data-next aria-label={t.library.nextCategory}>R</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
+      <div class="empty" data-empty hidden>{t.library.empty}</div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Un blocco per ogni libreria presente nella pagina (di solito una sola).
+  document.querySelectorAll<HTMLElement>('[data-library]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('.cat')];
+    const cards = [...root.querySelectorAll<HTMLElement>('.grid > a')];
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const input = root.querySelector<HTMLInputElement>('[data-search-input]')!;
+
+    let current = 0; // indice della tab attiva
+    let query = '';
+
+    function update() {
+      const cat = tabs[current].dataset.cat;
+      let visible = 0;
+
+      for (const card of cards) {
+        const matchesCat = cat === 'all' || card.dataset.category === cat;
+        const matchesText = (card.dataset.search ?? '').includes(query);
+        const show = matchesCat && matchesText;
+        card.hidden = !show;
+        if (show) {
+          // fa ripartire l'animazione "pop", con un piccolo ritardo a cascata
+          card.style.animation = 'none';
+          void card.offsetWidth;
+          card.style.animation = '';
+          card.style.animationDelay = `${visible * 40}ms`;
+          visible++;
+        }
+      }
+
+      tabs.forEach((tab, i) => {
+        const active = i === current;
+        tab.classList.toggle('on', active);
+        tab.setAttribute('aria-pressed', String(active));
+        tab.querySelector('[data-count]')!.textContent = active ? String(visible) : '';
+      });
+
+      empty.hidden = visible > 0;
+    }
+
+    function select(i: number) {
+      current = (i + tabs.length) % tabs.length;
+      tabs[current].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      update();
+    }
+
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i)));
+    root.querySelector('[data-prev]')!.addEventListener('click', () => select(current - 1));
+    root.querySelector('[data-next]')!.addEventListener('click', () => select(current + 1));
+    input.addEventListener('input', () => {
+      query = input.value.trim().toLowerCase();
+      update();
+    });
+
+    update();
+  });
+</script>
+
+<style>
+  .panel {
+    background: var(--panel);
+    border-radius: var(--radius) var(--radius) 0 0;
+    box-shadow: 0 6px 0 #0000001f;
+    padding: 18px 22px 0;
+  }
+  .top { display: flex; align-items: center; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  .search {
+    flex: 1 1 260px;
+    max-width: 390px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border-radius: 999px;
+    padding: 10px 18px;
+  }
+  .search input {
+    border: 0;
+    outline: 0;
+    width: 100%;
+    font: inherit;
+    font-size: .9rem;
+    color: var(--ink);
+    background: transparent;
+  }
+  .search:focus-within { box-shadow: 0 0 0 3px var(--blue); }
+
+  .tabs { display: flex; align-items: center; gap: 6px; padding: 16px 0 14px; }
+  .lr {
+    flex: none;
+    background: var(--ink);
+    color: #fff;
+    border: 0;
+    font: inherit;
+    font-weight: 600;
+    width: 36px;
+    height: 30px;
+    border-radius: 12px 12px 12px 4px;
+    cursor: pointer;
+    transition: transform .15s;
+  }
+  .lr.next { border-radius: 12px 12px 4px 12px; }
+  .lr:hover { transform: scale(1.12); background: var(--red); }
+
+  .cats {
+    display: flex;
+    flex: 1;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    justify-content: space-around;
+  }
+  .cats::-webkit-scrollbar { display: none; }
+  .cat {
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-weight: 600;
+    font-size: .78rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform .15s, color .2s;
+  }
+  .cat:hover { transform: translateY(-2px); color: var(--red); }
+  .cat.on { background: var(--panel-dark); color: #fff; }
+  .cat em { font-style: normal; opacity: .6; margin-left: 6px; }
+  .cat em:empty { display: none; }
+
+  .grid {
+    position: relative;
+    display: grid;
+    /* Larghezza minima di ogni card */
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 20px;
+    padding: 28px 26px 34px;
+    background: #f6f6f8;
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+  /* Logo sullo sfondo della griglia */
+  .grid::before {
+    content: "";
+    position: absolute;
+    inset: 28%;
+    background: url("../../assets/library-bg.svg") center / contain no-repeat;
+    opacity: .55;
+    pointer-events: none;
+  }
+  .empty { position: relative; grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--muted); }
+  .empty[hidden] { display: none; }
+
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 12px; padding: 18px 14px 22px; }
+  }
+</style>

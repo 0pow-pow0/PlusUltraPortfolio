@@ -1,0 +1,23 @@
+@startuml
+
+!theme mars
+
+class Sequencer <<MonoBehaviour>> {
+    -Eventable[] events
+    -Eventable activeEvent
+    -int activeEventIndex
+    +Start() void
+    +Update() void
+    -NextEventable() void
+}
+
+note right of Sequencer
+What does it do?
+    1. SCHEDULING: events[] = array ordered inside the Inspector, sorted by insertion order.
+    2. TRIGGER: Knows the right time to start the sequence of events.
+    3. LOOP: Update() calls activeEvent.Update() every frame
+    4. TRANSITION: when state==QUIT → NextEventable()
+
+end note
+
+@enduml

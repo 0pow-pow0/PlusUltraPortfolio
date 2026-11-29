@@ -1,0 +1,13 @@
+# COMPETENZE mostrate in home. "id" deve essere unico, "label" è il testo visibile.
+
+- id: html
+  label: HTML
+
+- id: css
+  label: CSS
+
+- id: javascript
+  label: JavaScript
+
+- id: design
+  label: Design

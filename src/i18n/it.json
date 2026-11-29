@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "siteTitle": "Portfolio",
+    "description": ""
+  },
+  "nav": {
+    "home": "Home",
+    "about": "Chi sono",
+    "projects": "Progetti",
+    "contact": "Contatti"
+  },
+  "hero": {
+    "hello": "Ciao!",
+    "iam": "Sono",
+    "name": "Raffaele Castania",
+    "tagline": "",
+    "cta": "Premi A per guardare i miei progetti!",
+    "video": "Guarda il video su YouTube"
+  },
+  "about": {
+    "title": "Chi sono",
+    "text": "Qui va una breve presentazione: cosa fai, cosa ti appassiona e che tipo di progetti ti piace realizzare."
+  },
+  "library": {
+    "title": "I miei progetti",
+    "searchPlaceholder": "Cerca progetti, categorie o tag…",
+    "all": "Tutti",
+    "empty": "Nessun progetto trovato",
+    "prevCategory": "Categoria precedente",
+    "nextCategory": "Categoria successiva"
+  },
+  "skills": {
+    "title": "Competenze"
+  },
+  "contact": {
+    "title": "Contatti",
+    "email": "nome@esempio.it",
+    "cta": "Scrivimi"
+  },
+  "footer": {
+    "text": "Fatto con ♥"
+  },
+  "project": {
+    "back": "Torna ai progetti",
+    "category": "Categoria",
+    "year": "Anno",
+    "tags": "Tag",
+    "demo": "Provalo",
+    "fallbackNotice": "Questa pagina non è ancora tradotta: stai leggendo la versione inglese.",
+    "copy": "Copia il codice",
+    "copied": "Copiato!",
+    "duration": "Durata sviluppo",
+    "team": "Team",
+    "teamSolo": "Progetto in solitaria",
+    "person": "persona",
+    "people": "persone",
+    "youtube": "Guarda su YouTube",
+    "github": "Codice su GitHub"
+  },
+  "language": {
+    "switchTo": "Read in English",
+    "label": "EN"
+  }
+}

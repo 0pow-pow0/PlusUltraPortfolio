@@ -1,0 +1,35 @@
+@startuml
+
+!theme mars
+
+class PlayerBallInteractions
+{
+    +UnityEvent onKickStart
+    +UnityEvent onKickEnd   
+
+    +UnityEvent onChargeStart
+    +UnityEvent onCharging
+    +UnityEvent onChargeEnd
+
+    +UnityEvent<Vector2> onBallHit
+}
+
+class PlayerVisualFeedbackManager
+{
+
+}
+
+class PlayerAudioManager
+{
+
+}
+
+class PlayerRigAnimationManager
+{
+
+}
+
+PlayerVisualFeedbackManager --o PlayerBallInteractions : Subscribes to events
+PlayerAudioManager --o PlayerBallInteractions : Subscribes to events
+PlayerRigAnimationManager --o PlayerBallInteractions : Subscribes to events
+@enduml

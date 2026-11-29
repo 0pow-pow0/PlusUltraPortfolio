@@ -1,0 +1,41 @@
+---
+/** PULSANTE EN / IT: porta alla stessa pagina nell'altra lingua. */
+import { useTranslations, otherLang, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  alternates: Record<Lang, string>;
+}
+
+const { lang, alternates } = Astro.props;
+const t = useTranslations(lang);
+const target = otherLang(lang);
+---
+
+<a class="lang" href={alternates[target]} hreflang={target} lang={target} title={t.language.switchTo}>
+  <span aria-hidden="true">{t.language.label}</span>
+  <span class="sr-only">{t.language.switchTo}</span>
+</a>
+
+<style>
+  .lang {
+    min-width: 44px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-decoration: none;
+    transition: transform .15s var(--bounce), background .2s;
+  }
+  .lang:hover, .lang:focus-visible { transform: scale(1.1); background: var(--red); outline: none; }
+
+  @media (max-width: 560px) {
+    .lang { min-width: 34px; height: 28px; padding: 0 8px; font-size: .72rem; }
+  }
+</style>

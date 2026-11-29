@@ -1,0 +1,36 @@
+@startuml
+
+!theme mars
+
+class PlayerInput 
+{
+    +UnityEvent onPlayerMoveEnd 
+    +UnityEvent onPlayerMoveStart
+
+    +UnityEvent onFirstJumpPerformed 
+    +UnityEvent onLand
+    +UnityEvent onFallStart
+    
+    +UnityEvent onDoppioScattoStart 
+    +UnityEvent onDoppioScattoEnd
+}
+
+class PlayerVisualFeedbackManager
+{
+    
+}
+
+class PlayerAudioManager
+{
+
+}
+
+class PlayerRigAnimationManager
+{
+
+}
+
+PlayerVisualFeedbackManager --o PlayerInput : Subscribes to events
+PlayerAudioManager --o PlayerInput : Subscribes to events
+PlayerRigAnimationManager --o PlayerInput : Subscribes to events
+@enduml

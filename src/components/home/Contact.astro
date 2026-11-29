@@ -1,0 +1,19 @@
+---
+/** CONTATTI. L'indirizzo email si modifica in src/i18n/en.json e it.json → "contact". */
+import { useTranslations, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang);
+---
+
+<section id="contact" class="sec-red">
+  <h2>{t.contact.title}</h2>
+  <a class="btn" href={`mailto:${t.contact.email}`}>{t.contact.cta}</a>
+</section>
+
+<style>
+  section { text-align: center; }
+</style>

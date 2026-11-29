@@ -1,0 +1,12 @@
+---
+// Pagina progetto in inglese:  /projects/<slug>/
+// Viene generata una pagina per ogni cartella in src/content/projects/ (tranne i "draft").
+import ProjectView from '../../views/ProjectView.astro';
+import { getProjectPaths } from '../../lib/projects';
+
+export const getStaticPaths = () => getProjectPaths('en');
+
+const { project } = Astro.props;
+---
+
+<ProjectView lang="en" project={project} />

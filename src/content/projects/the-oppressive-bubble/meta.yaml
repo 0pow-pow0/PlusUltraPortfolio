@@ -1,0 +1,22 @@
+order: 10
+status: published
+category: Unity
+color: "#e0529c"
+# Immagini (percorsi relativi a questo file):
+#   card   → OBBLIGATORIA, copertina della card in homepage (verticale 3:4)
+#   header → facoltativa, immagine accanto alla sinossi nella pagina; se manca si usa "card"
+images:
+  card: ./Assets/GameOver Cropped.jpg
+  header: ./Assets/GameOver.Jpg
+tags: [Unity, Global Game Jam, Upcoming]
+
+duration:
+  value: 1
+  unit: weeks           # days | weeks | months | years
+
+team: 8                # persone nel team: togli il # e metti il numero giusto
+
+# Pulsanti nell'intestazione della pagina (togli il # e metti il link)
+links:
+  youtube: https://youtube.it
+  github: https://github.com/0pow-pow0/The-Oppressive-Bubble_Global-Game-Jam-2025

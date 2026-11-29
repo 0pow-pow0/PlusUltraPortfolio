@@ -1,0 +1,118 @@
+---
+/** BARRA IN ALTO: icone di navigazione, orologio, avatar, cambio lingua. */
+import LanguageSwitch from './LanguageSwitch.astro';
+import { useTranslations, homeUrl, locales, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  alternates: Record<Lang, string>;
+}
+
+const { lang, alternates } = Astro.props;
+const t = useTranslations(lang);
+const home = homeUrl(lang);
+
+// Le voci del menu: per aggiungerne una, aggiungi una riga qui.
+const links = [
+  { href: `${home}#top`, icon: '🏠', label: t.nav.home },
+  { href: `${home}#about`, icon: '🙋', label: t.nav.about },
+  { href: `${home}#projects`, icon: '🎮', label: t.nav.projects },
+  { href: `${home}#contact`, icon: '💌', label: t.nav.contact },
+];
+---
+
+<header class="bar">
+  <nav>
+    {links.map((l) => (
+      <a class="ic" href={l.href} title={l.label} aria-label={l.label}>{l.icon}</a>
+    ))}
+  </nav>
+  <div class="sys">
+    <LanguageSwitch lang={lang} alternates={alternates} />
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" fill="currentColor" />
+      <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" />
+    </svg>
+    <span class="clock" data-locale={locales[lang]}>--:--</span>
+    <div class="ava" aria-hidden="true">🌸</div>
+  </div>
+</header>
+
+<script>
+  // Orologio in stile console: si aggiorna ogni 30 secondi.
+  const el = document.querySelector<HTMLElement>('.clock');
+  if (el) {
+    const locale = el.dataset.locale;
+    const tick = () => {
+      el.textContent = new Date().toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
+    };
+    tick();
+    setInterval(tick, 30_000);
+  }
+</script>
+
+<style>
+  .bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin: 14px 4vw 0;
+    padding: 10px 22px;
+    position: sticky;
+    top: 8px;
+    background: var(--panel);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-drop);
+    z-index: 5;
+  }
+  nav { display: flex; gap: 12px; }
+  .ic {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #dcdde4;
+    display: grid;
+    place-items: center;
+    font-size: 1.35rem;
+    text-decoration: none;
+    box-shadow: inset 0 -3px 0 #0000001a;
+    transition: transform .2s var(--bounce), background .2s;
+  }
+  .ic:hover, .ic:focus-visible {
+    transform: translateY(-3px) scale(1.12);
+    background: #cfd1da;
+    outline: none;
+  }
+  .sys {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    color: var(--ink);
+  }
+  .ava {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: radial-gradient(#ffd6e8, #ff8fb8);
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+  }
+
+  @media (max-width: 560px) {
+    .bar { flex-wrap: nowrap; gap: 8px; margin: 10px 3vw 0; padding: 8px 12px; border-radius: 18px; }
+    nav { gap: 6px; }
+    .ic { width: 34px; height: 34px; font-size: 1.05rem; }
+    .sys { gap: 8px; }
+    .sys svg { width: 16px; height: 16px; }
+    .clock { font-size: .85rem; letter-spacing: .02em; }
+    .ava { width: 34px; height: 34px; font-size: 1rem; }
+  }
+  @media (max-width: 400px) {
+    .sys svg, .clock { display: none; }
+  }
+</style>

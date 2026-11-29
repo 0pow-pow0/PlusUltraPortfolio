@@ -1,0 +1,12 @@
+---
+// Pagina progetto in italiano:  /it/progetti/<slug>/
+// Se manca it.md, viene mostrato il testo inglese con un avviso.
+import ProjectView from '../../../views/ProjectView.astro';
+import { getProjectPaths } from '../../../lib/projects';
+
+export const getStaticPaths = () => getProjectPaths('it');
+
+const { project } = Astro.props;
+---
+
+<ProjectView lang="it" project={project} />

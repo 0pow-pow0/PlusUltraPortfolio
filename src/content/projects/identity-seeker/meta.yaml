@@ -1,0 +1,22 @@
+order: 10
+status: published
+category: Unity
+color: "#e0529c"
+# Immagini (percorsi relativi a questo file):
+#   card   → OBBLIGATORIA, copertina della card in homepage (verticale 3:4)
+#   header → facoltativa, immagine accanto alla sinossi nella pagina; se manca si usa "card"
+images:
+  card: ./Assets/SplashScreen.png
+  header: ./Assets/Splashscreen.png
+tags: [Unity, Upcoming]
+
+duration:
+  value: 1
+  unit: weeks            # days | weeks | months | years
+
+team: 1                # persone nel team: togli il # e metti il numero giusto
+
+# Pulsanti nell'intestazione della pagina (togli il # e metti il link)
+links:
+  youtube: https://youtu.be/zlRxOhOqhFQ?si=5iMx2OJ8uELPbL8r
+  github: https://github.com/0pow-pow0/ProjectTakeYourTime

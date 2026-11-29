@@ -1,0 +1,13 @@
+# PAGINA DI COLLAUDO della sintassi Obsidian / Code Styler.
+# È "hidden": non compare nella libreria ma si apre su /projects/markdown-test/
+# Se qualcosa nel Markdown si rompe, apri questa pagina per capire cosa.
+order: 999
+status: hidden
+category: web
+color: "#00a7e0"
+# Immagini (percorsi relativi a questo file):
+#   card   → OBBLIGATORIA, copertina della card in homepage (verticale 3:4)
+#   header → facoltativa, immagine accanto alla sinossi nella pagina; se manca si usa "card"
+images:
+  card: "./assets/Prova immagine.svg"
+tags: [Test]

@@ -1,0 +1,58 @@
+/* STILI GLOBALI
+   Solo regole che valgono per tutto il sito.
+   Lo stile di un singolo componente sta dentro il suo file .astro, nel tag <style>. */
+@import "./tokens.css";
+
+:root {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+img { max-width: 100%; height: auto; }
+
+section { padding: 56px 6vw; scroll-margin-top: 90px; }
+
+h1 { font-size: clamp(2.2rem, 7vw, 4rem); margin: 0 0 8px; line-height: 1.1; }
+h2 { font-size: 1.9rem; margin: 0 0 20px; }
+
+/* Colore del titolo di sezione */
+.sec-red h2 { color: var(--red); }
+.sec-blue h2 { color: var(--blue); }
+.sec-green h2 { color: var(--green); }
+
+/* Pulsante rosso "da console" */
+.btn {
+  display: inline-block;
+  background: var(--red);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 0 var(--red-dark);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn:hover { transform: translateY(2px); box-shadow: 0 2px 0 var(--red-dark); }
+
+/* Testo leggibile solo dagli screen reader */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

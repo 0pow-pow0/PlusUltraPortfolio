@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "siteTitle": "Portfolio",
+    "description": ""
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About me",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "hero": {
+    "hello": "Hi!",
+    "iam": "I'm",
+    "name": "Raffaele Castania",
+    "tagline": "",
+    "cta": "Press A to view my projects!",
+    "video": "Watch the video on YouTube"
+  },
+  "about": {
+    "title": "About me",
+    "text": "A short introduction goes here: what you do, what you love and what kind of projects you like to build."
+  },
+  "library": {
+    "title": "My projects",
+    "searchPlaceholder": "Search projects, categories or tags…",
+    "all": "All",
+    "empty": "No projects found",
+    "prevCategory": "Previous category",
+    "nextCategory": "Next category"
+  },
+  "skills": {
+    "title": "Skills"
+  },
+  "contact": {
+    "title": "Contact",
+    "email": "name@example.com",
+    "cta": "Write to me"
+  },
+  "footer": {
+    "text": "Made with ♥"
+  },
+  "project": {
+    "back": "Back to projects",
+    "category": "Category",
+    "year": "Year",
+    "tags": "Tags",
+    "demo": "Try it",
+    "fallbackNotice": "This page is not translated yet: you are reading the English version.",
+    "copy": "Copy code",
+    "copied": "Copied!",
+    "duration": "Development time",
+    "team": "Team",
+    "teamSolo": "Solo project",
+    "person": "person",
+    "people": "people",
+    "youtube": "Watch on YouTube",
+    "github": "Code on GitHub"
+  },
+  "language": {
+    "switchTo": "Leggi in italiano",
+    "label": "IT"
+  }
+}

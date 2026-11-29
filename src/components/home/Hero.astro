@@ -1,0 +1,119 @@
+---
+/** HERO: grande riquadro iniziale con sfondo animato. */
+import heroBg from '../../assets/hero.mp4';
+import YouTubeIcon from '../icons/YouTubeIcon.astro';
+import { useTranslations, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang);
+
+// Link del pulsante YouTube in basso a sinistra
+const youtubeUrl = 'https://youtu.be/emCoEQgMcp8';
+---
+
+<!-- id="top": è la destinazione del pulsante Home nell'header -->
+<section class="hero" id="top">
+  <!-- Video di sfondo: muted + playsinline sono necessari perché l'autoplay funzioni anche su mobile -->
+  <video class="bg" src={heroBg} autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <h1><span>{t.hero.hello}</span> <span>{t.hero.iam}</span> <span>{t.hero.name}</span></h1>
+  {t.hero.tagline && <p>{t.hero.tagline}</p>}
+  <a class="btn" href="#projects">{t.hero.cta}</a>
+
+  <a class="yt" href={youtubeUrl} target="_blank" rel="noopener noreferrer" title={t.hero.video} aria-label={t.hero.video}>
+    <YouTubeIcon />
+  </a>
+</section>
+
+<script>
+  // Chi ha chiesto al sistema di ridurre le animazioni vede il video fermo.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLVideoElement>('.hero video').forEach((v) => {
+      v.removeAttribute('autoplay');
+      v.pause();
+    });
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    margin: 20px 4vw 0;
+    padding: 40px 6vw;
+    border-radius: var(--radius-lg);
+    background: #fff;
+
+    /* Altezza FISSA, uguale in tutte le lingue: non dipende dal testo.
+       clamp(minimo, preferita, massimo): 70% dell'altezza dello schermo,
+       ma mai meno di 420px né più di 720px. Per cambiarla, modifica questi valori. */
+    min-height: clamp(420px, 70vh, 720px);
+
+    /* Il testo resta centrato in verticale, qualunque sia la sua lunghezza */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #ffffffa6;
+    z-index: 1;
+  }
+  .hero > *:not(.bg) { position: relative; z-index: 2; }
+
+  /* Alone bianco attorno al testo, per staccarlo dal video */
+  h1, p {
+    text-shadow:
+      0 0 2px #fff,
+      0 0 8px #fff,
+      0 0 16px #fff;
+  }
+
+  h1 span:nth-child(1) { color: var(--red); }
+  h1 span:nth-child(2) { color: var(--blue); }
+  h1 span:nth-child(3) { color: var(--yellow); }
+
+  p { max-width: 520px; margin: 0 auto 24px; font-size: 1.15rem; }
+  h1 { margin-bottom: 24px; }
+  h1 + p { margin-top: -16px; }
+
+  /* Pulsante YouTube in basso a sinistra */
+  .hero .yt {
+    position: absolute;
+    left: 18px;
+    bottom: 18px;
+    z-index: 3;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 4px 0 #0000001f, 0 4px 12px #0002;
+    transition: transform .2s var(--bounce), box-shadow .2s;
+  }
+  .hero .yt:hover, .hero .yt:focus-visible {
+    transform: translateY(-3px) scale(1.1);
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #ff0000, 0 8px 16px #0003;
+    outline: none;
+  }
+
+  @media (max-width: 560px) {
+    .hero .yt { left: 12px; bottom: 12px; width: 42px; height: 42px; }
+    .hero .yt :global(svg) { width: 22px; height: 16px; }
+  }
+</style>

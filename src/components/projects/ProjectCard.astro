@@ -1,0 +1,189 @@
+---
+/**
+ * CARD DI UN PROGETTO nella libreria.
+ * Mostra l'immagine `images.card` di meta.yaml; al passaggio del mouse
+ * compaiono sommario e tag.
+ */
+import { Image } from 'astro:assets';
+import { projectUrl, useTranslations, type Lang } from '../../i18n';
+import type { Project } from '../../lib/projects';
+import { formatDuration, formatTeam } from '../../lib/format';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+}
+
+const { project, lang } = Astro.props;
+const { meta, text, categoryLabel } = project;
+const t = useTranslations(lang);
+
+// Testo usato dalla ricerca: titolo + categoria + tag
+const searchText = [text.data.title, categoryLabel, ...meta.tags].join(' ').toLowerCase();
+
+// Etichette in alto a sinistra (solo quelle compilate in meta.yaml):
+//   short → quello che si vede sulla card ("4", "3 mesi")
+//   long  → quello che leggono gli screen reader ("Team: 4 persone")
+const badges = [
+  meta.team && {
+    icon: '👥',
+    short: String(meta.team),
+    long: `${t.project.team}: ${formatTeam(meta.team, lang)}`,
+  },
+  meta.duration && {
+    icon: '⏱️',
+    short: formatDuration(meta.duration, lang, 'short'),
+    long: `${t.project.duration}: ${formatDuration(meta.duration, lang)}`,
+  },
+].filter(Boolean) as Array<{ icon: string; short: string; long: string }>;
+---
+
+<a
+  class="g"
+  href={projectUrl(lang, project.slug)}
+  style={`--c:${meta.color}`}
+  data-category={meta.category.id}
+  data-search={searchText}
+>
+  <Image class="cover" src={meta.images.card} alt="" widths={[240, 480]} sizes="(max-width: 560px) 140px, 240px" />
+  {badges.length > 0 && (
+    <ul class="badges">
+      {badges.map((b) => (
+        <li title={b.long}>
+          <span aria-hidden="true">{b.icon} {b.short}</span>
+          <span class="sr-only">{b.long}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+  <div class="nm">{text.data.title}</div>
+  <span class="bd" aria-hidden="true">↗</span>
+  <div class="inf">
+    <b>{text.data.title}</b>
+    <small>{text.data.summary}</small>
+    {meta.tags.length > 0 && (
+      <div class="tg">{meta.tags.map((tag) => <i>{tag}</i>)}</div>
+    )}
+  </div>
+</a>
+
+<style>
+  .g {
+    position: relative;
+    /* Proporzioni della card (larghezza / altezza): 2/3 è più allungata del vecchio 3/4 */
+    aspect-ratio: 2 / 3;
+    border-radius: 16px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #ffffff40, #0000 60%), var(--c);
+    box-shadow: 0 4px 12px #0002;
+    color: inherit;
+    text-decoration: none;
+    outline: none;
+    animation: pop .35s both;
+    transition: transform .25s var(--bounce), box-shadow .25s;
+  }
+  .g[hidden] { display: none; }
+  .g:hover, .g:focus-visible {
+    transform: translateY(-6px) scale(1.04);
+    box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--c), 0 14px 24px #0003;
+    z-index: 2;
+  }
+
+  /* L'immagine riempie TUTTA la card, senza bordi colorati.
+     Se le sue proporzioni sono diverse da quelle della card, viene ritagliata al centro. */
+  .cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Etichette team e durata, in alto a sinistra */
+  .badges {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .badges li {
+    padding: 3px 8px;
+    border-radius: 99px;
+    background: #000000a6;
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    backdrop-filter: blur(4px);
+  }
+
+  .nm {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 26px 12px 10px;
+    color: #fff;
+    font-weight: 600;
+    background: linear-gradient(transparent, #0000005c);
+  }
+  .bd {
+    position: absolute;
+    right: 8px; bottom: 8px;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: #4cc35e;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: .85rem;
+    border: 2px solid #fff;
+  }
+
+  /* Pannello informazioni che sale al passaggio del mouse */
+  .inf {
+    position: absolute;
+    inset: 0;
+    background: #fffffff2;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transform: translateY(100%);
+    transition: transform .3s;
+  }
+  .g:hover .inf, .g:focus-visible .inf { transform: none; }
+  .inf b { color: var(--c); font-size: 1.05rem; }
+  .inf small { font-size: .85rem; }
+
+  .tg { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .tg i {
+    font-style: normal;
+    font-size: .72rem;
+    background: var(--c);
+    color: #fff;
+    padding: 2px 9px;
+    border-radius: 99px;
+  }
+
+  @keyframes pop { from { opacity: 0; transform: scale(.85); } }
+
+  @media (max-width: 560px) {
+    .g { border-radius: 12px; }
+    .nm { padding: 16px 6px 5px; font-size: .7rem; }
+    .bd { width: 20px; height: 20px; right: 5px; bottom: 5px; font-size: .65rem; border-width: 1.5px; }
+    .inf { padding: 8px; }
+    .inf b { font-size: .78rem; }
+    .inf small { font-size: .66rem; line-height: 1.3; }
+    .tg { margin-top: 5px; gap: 3px; }
+    .tg i { font-size: .6rem; padding: 1px 6px; }
+    .badges { top: 5px; left: 5px; right: 5px; gap: 3px; }
+    .badges li { font-size: .58rem; padding: 2px 5px; }
+  }
+</style>

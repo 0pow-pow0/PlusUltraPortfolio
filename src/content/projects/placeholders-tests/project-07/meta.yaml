@@ -1,0 +1,10 @@
+order: 7
+status: hidden
+category: games
+color: "#ff7a3d"
+# Immagini (percorsi relativi a questo file):
+#   card   → OBBLIGATORIA, copertina della card in homepage (verticale 3:4)
+#   header → facoltativa, immagine accanto alla sinossi nella pagina; se manca si usa "card"
+images:
+  card: ../project-01/images/screen-01.svg
+tags: [JS]

@@ -1,0 +1,25 @@
+# CATEGORIE della libreria progetti (le tab in alto).
+# - "id" è quello che scrivi nel campo `category` di meta.yaml: non cambiarlo
+#   se è già usato da qualche progetto.
+# - "en" e "it" sono i nomi mostrati nelle due lingue.
+# - Le tab appaiono in questo ordine, dopo "All / Tutti".
+
+- id: Unity
+  en: Unity
+  it: Unity
+
+- id: Unreal Engine
+  en: Unreal Engine
+  it: Unreal Engine
+
+- id: Features
+  en: Features
+  it: Features
+
+- id: Others
+  en: Altri
+  it: Others
+
+- id: Upcoming
+  it: In Arrivo
+  en: Upcoming

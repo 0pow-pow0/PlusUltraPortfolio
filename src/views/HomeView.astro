@@ -1,0 +1,28 @@
+---
+/**
+ * HOME (uguale per tutte le lingue).
+ * L'ordine delle sezioni è quello qui sotto: per spostarne una, sposta la riga.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import About from '../components/home/About.astro';
+import ProjectLibrary from '../components/projects/ProjectLibrary.astro';
+// import Skills from '../components/home/Skills.astro';
+import Contact from '../components/home/Contact.astro';
+import { homeUrl, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const alternates = { en: homeUrl('en'), it: homeUrl('it') };
+---
+
+<BaseLayout lang={lang} alternates={alternates}>
+  <Hero lang={lang} />
+  <About lang={lang} />
+  <ProjectLibrary lang={lang} />
+  <!--<Skills lang={lang} /> --> 
+  <Contact lang={lang} />
+</BaseLayout>

@@ -1,0 +1,13 @@
+---
+// Pagina "non trovata"
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { homeUrl } from '../i18n';
+---
+
+<BaseLayout lang="en" title="404" alternates={{ en: homeUrl('en'), it: homeUrl('it') }}>
+  <section class="sec-red" style="text-align:center">
+    <h2>Game over · 404</h2>
+    <p>This page doesn't exist. · Questa pagina non esiste.</p>
+    <a class="btn" href={homeUrl('en')}>Home</a>
+  </section>
+</BaseLayout>

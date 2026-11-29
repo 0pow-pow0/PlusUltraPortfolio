@@ -1,0 +1,12 @@
+# Esempio di progetto NASCOSTO: non compare nella libreria,
+# ma la pagina esiste ancora a /projects/secret-project/
+order: 99
+status: hidden
+category: web
+color: "#3a3a4a"
+# Immagini (percorsi relativi a questo file):
+#   card   → OBBLIGATORIA, copertina della card in homepage (verticale 3:4)
+#   header → facoltativa, immagine accanto alla sinossi nella pagina; se manca si usa "card"
+images:
+  card: ../project-01/images/screen-01.svg
+tags: [Example]

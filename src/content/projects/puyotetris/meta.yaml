@@ -1,0 +1,21 @@
+order: 10
+status: published
+category: Unity
+color: "#e0529c"
+emoji: "🐾"
+tags: [Unity, Solo Dev]
+
+images:
+  card: ./Assets/MainMenu.png
+  header: ./Assets/PuyoTetrisBanner.jpg  
+
+duration:
+  value: 5
+  unit: days           # days | weeks | months | years
+
+team: 1                # persone nel team: togli il # e metti il numero giusto
+
+# Pulsanti nell'intestazione della pagina (togli il # e metti il link)
+links:
+  youtube: https://youtu.be/S9KmJBJlCzI?si=6bX54HP3gA0MAGs5
+  github: https://github.com/0pow-pow0/PuyoTetris-Clone

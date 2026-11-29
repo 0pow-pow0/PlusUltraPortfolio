@@ -1,0 +1,73 @@
+@startuml
+
+scale 2 
+!theme mars
+
+
+
+class Ball
+{
+    + onBallStage1Start : UnityEvent
+    + onBallStage1End : UnityEvent
+    + onBallStage2Start : UnityEvent
+    + onBallStage2End : UnityEvent
+    + onBallStage3Start : UnityEvent
+    + onBallStage3End : UnityEvent
+
+    + onImpactFrameStart : UnityEvent
+    + onImpactFrameEnd : UnityEvent
+
+    + onBallScore : UnityEvent
+}
+
+class BallAnimationManager
+{
+
+}
+
+class BallAudioManager
+{
+
+}
+
+class BallParticleManager
+{
+
+}
+
+class BallFSM
+{
+    
+}
+
+class BallStage1
+{
+
+}
+
+class BallStage2
+{
+    
+}
+
+class BallStage3
+{
+    
+}
+
+class BallImpactFramePseudoState
+{
+
+}
+
+BallAnimationManager --> Ball : Subscribes to events
+BallAudioManager --> Ball : Subscribes to events
+BallParticleManager--> Ball : Subscribes to events
+
+
+BallStage1 --> Ball : Invokes events
+BallStage2 --> Ball : Invokes events
+BallStage3 --> Ball : Invokes events
+BallImpactFramePseudoState --> Ball : Invokes events
+
+@enduml

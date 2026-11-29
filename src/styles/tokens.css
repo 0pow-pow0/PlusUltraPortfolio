@@ -1,0 +1,26 @@
+/* COLORI E MISURE DEL BRAND
+   Cambia qui un colore e cambia ovunque nel sito. */
+:root {
+  --red: #e60012;
+  --red-dark: #a8000d;
+  --blue: #00a7e0;
+  --green: #2bb673;
+  --yellow: #f5a800;
+
+  --ink: #3a3a4a;        /* testo principale */
+  --muted: #8a8a99;      /* testo secondario */
+  --bg: #fff;            /* sfondo pagina */
+  --soft: #f4f6fa;       /* sfondo card leggere */
+  --panel: #efeff1;      /* header e pannello libreria */
+  --panel-dark: #2f2f3a; /* tab attiva */
+
+  --font: "Fredoka", "Nunito", "Trebuchet MS", sans-serif;
+  --radius-lg: 28px;
+  --radius: 22px;
+  --shadow-drop: 0 5px 0 #0000001f;
+
+  /* effetto "rimbalzo" usato nelle animazioni hover */
+  --bounce: cubic-bezier(.3, 1.6, .5, 1);
+
+  color-scheme: light;
+}

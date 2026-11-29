@@ -1,0 +1,16 @@
+---
+import { useTranslations, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang);
+const year = new Date().getFullYear();
+---
+
+<footer>{t.footer.text} · {year}</footer>
+
+<style>
+  footer { text-align: center; padding: 40px 6vw; color: var(--muted); }
+</style>

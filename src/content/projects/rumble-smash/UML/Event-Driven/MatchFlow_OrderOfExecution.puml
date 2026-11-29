@@ -1,0 +1,12 @@
+@startuml
+
+!theme mars
+scale 2
+
+autonumber
+MatchManager -> UIInputScreen : MatchManager.AssignDevices.Invoke();
+MatchManager -> "UIPreMatchScreen / UIPreMatchAudioManager": MatchManager.PreMatchScreen.Invoke(PRE_MATCH_SCREEN_DURATION)
+MatchManager -> UIInGame: MatchManager.MatchBegin.Invoke()
+MatchManager -> UIInGame: MatchManager.RoundStartPreliminarCountdown.Invoke()
+MatchManager -> UIInGame: MatchManager.RoundStart.Invoke();
+@enduml

@@ -1,0 +1,65 @@
+@startuml
+
+scale 2
+
+class MatchManager <<singleton>>
+{
+    + UnityEvent onMatchBegin;
+    + UnityEvent<Player> onMatchEnd; | Gives the winner as a parameter
+    + UnityEvent onMatchRestart; 
+
+    + UnityEvent onPlayer1Goal;
+    + UnityEvent onPlayer2Goal;
+
+    // ROUNDS
+    + UnityEvent<float> onRoundStartCountdown; | Gives the countdown duration, useful for some UI scripts
+    + UnityEvent onRoundStart;
+    + UnityEvent onRoundEnd;
+}
+
+class MatchState_PreShowRivals
+{
+    // Start phase duration countdown
+    // The ui listens to this event to show animations 
+    // according to the phase duration.
+}
+class MatchState_Begin
+{
+    // Resets score
+}
+
+class MatchState_Playing
+{
+    // Just useful for RTTI
+}
+
+class MatchState_MatchEnd
+{
+    // Just fires events
+}
+
+class MatchState_RoundStart
+{
+    // Fires countdown
+    // then starts round
+}
+
+class MatchState_RoundUpdate
+{
+    // Listens to a goal event 
+    // Decides to end the match OR the round
+}
+
+class MatchState_RoundEnd
+{
+    // Waits then switch to round start
+}
+
+MatchManager o-- MatchState_PreShowRivals : instantiated as concrete state
+MatchManager o-- MatchState_Begin  : instantiated as concrete state
+MatchManager o-- MatchState_Playing : instantiated as concrete state
+MatchManager o-- MatchState_MatchEnd : instantiated as concrete state
+MatchManager o-- MatchState_RoundStart : instantiated as concrete state
+MatchManager o-- MatchState_RoundUpdate : instantiated as concrete state
+MatchManager o-- MatchState_RoundEnd : instantiated as concrete state
+@enduml

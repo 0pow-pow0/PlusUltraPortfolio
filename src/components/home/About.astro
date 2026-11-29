@@ -1,0 +1,19 @@
+---
+/** CHI SONO. Il testo si modifica in src/i18n/en.json e it.json → "about". */
+import { useTranslations, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang);
+---
+
+<section id="about" class="sec-green">
+  <h2>{t.about.title}</h2>
+  <p>{t.about.text}</p>
+</section>
+
+<style>
+  p { max-width: 620px; }
+</style>

@@ -1,0 +1,50 @@
+---
+/**
+ * SCHELETRO COMUNE DI OGNI PAGINA
+ * <head>, font, stili globali, header e footer.
+ * Ogni pagina ci mette il proprio contenuto al posto di <slot />.
+ */
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { useTranslations, languages, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  /** Titolo della scheda del browser (senza il nome del sito). */
+  title?: string;
+  description?: string;
+  /** Indirizzo di questa stessa pagina in ogni lingua (per il pulsante EN/IT e per Google). */
+  alternates: Record<Lang, string>;
+}
+
+const { lang, title, description, alternates } = Astro.props;
+const t = useTranslations(lang);
+const fullTitle = title ? `${title} · ${t.meta.siteTitle}` : t.meta.siteTitle;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description ?? t.meta.description} />
+    {Object.keys(languages).map((l) => (
+      <link rel="alternate" hreflang={l} href={alternates[l as Lang]} />
+    ))}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"
+    />
+  </head>
+  <body>
+    <Header lang={lang} alternates={alternates} />
+    <main>
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

@@ -1,0 +1,24 @@
+@startuml
+
+scale 2 
+
+class NonGenericBaseState 
+{
+    + _d_stateName : string | State name, useful for debugging purposes.
+    + isActive : bool | Useful to check if a state is active, could also be checked with the "is" keyword and RTTI in the FSM.
+    + abstract StateEnter(FSM) | Fired once during the switch.
+    + abstract StateUpdate(FSM) | Fired every frame
+    + abstract StateExit(FSM) | Fired once during the switch.
+    + virtual CanEnterState(FSM) { return true; } : bool | Prevents switch from another state to this state if some conditions return false.
+}
+
+class NonGenericFSM
+{
+    + _currentState : NonGenericBaseState
+    + _preaviousState : NonGenericBaseState
+    + Update()
+    + SwitchState(NonGenericBaseState) : bool
+    + DirtySwitch(NonGenericBaseState) | Switches without executing StateEnter or StateExit.
+}
+
+@enduml
