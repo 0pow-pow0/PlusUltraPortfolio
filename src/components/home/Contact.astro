@@ -1,5 +1,9 @@
 ---
-/** CONTATTI. L'indirizzo email si modifica in src/i18n/en.json e it.json → "contact". */
+/**
+ * CONTATTI: l'indirizzo email con un pulsante che lo copia negli appunti.
+ * Dopo la copia compare in basso un avviso ("Email copiata con successo").
+ * Email e testi si modificano in src/i18n/en.json e it.json → "contact".
+ */
 import { useTranslations, type Lang } from '../../i18n';
 
 interface Props {
@@ -11,9 +15,140 @@ const t = useTranslations(Astro.props.lang);
 
 <section id="contact" class="sec-red">
   <h2>{t.contact.title}</h2>
-  <a class="btn" href={`mailto:${t.contact.email}`}>{t.contact.cta}</a>
+
+  <div class="email-box">
+    <span class="email">{t.contact.email}</span>
+    <button
+      type="button"
+      class="copy"
+      data-copy-email={t.contact.email}
+      title={t.contact.copy}
+      aria-label={t.contact.copy}
+    >
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Avviso in basso: role="status" lo fa leggere anche agli screen reader -->
+  <div class="toast" data-toast role="status" aria-live="polite" hidden>
+    <span aria-hidden="true">✅</span>
+    <span>{t.contact.copied}</span>
+  </div>
 </section>
+
+<script>
+  /** Copia un testo negli appunti; se il browser non lo permette usa il metodo vecchio. */
+  async function copyText(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.append(area);
+      area.select();
+      document.execCommand('copy');
+      area.remove();
+    }
+  }
+
+  const toast = document.querySelector<HTMLElement>('[data-toast]');
+  let hideTimer: ReturnType<typeof setTimeout>;
+
+  /** Mostra l'avviso in basso per 2,5 secondi. */
+  function showToast() {
+    if (!toast) return;
+    clearTimeout(hideTimer);
+    toast.hidden = false;
+    void toast.offsetWidth; // fa "vedere" al browser lo stato iniziale, così l'animazione parte
+    toast.classList.add('show');
+    hideTimer = setTimeout(() => {
+      toast.classList.remove('show');
+      setTimeout(() => (toast.hidden = true), 300);
+    }, 2500);
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      await copyText(button.dataset.copyEmail ?? '');
+      button.classList.add('done');
+      setTimeout(() => button.classList.remove('done'), 1500);
+      showToast();
+    });
+  });
+</script>
 
 <style>
   section { text-align: center; }
+
+  /* Riquadro con email e pulsante copia */
+  .email-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 8px 8px 22px;
+    border-radius: 999px;
+    background: var(--panel);
+    box-shadow: var(--shadow-drop);
+    max-width: 100%;
+  }
+  .email {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+    user-select: all; /* un clic seleziona tutto l'indirizzo */
+  }
+  .copy {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--red);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--red-dark);
+    transition: transform .15s var(--bounce), background .2s, box-shadow .15s;
+  }
+  .copy:hover { transform: translateY(-2px) scale(1.08); }
+  .copy:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--red-dark); }
+  .copy:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .copy.done { background: var(--green); box-shadow: 0 3px 0 #1e8a55; }
+
+  /* Avviso in basso al centro, che sale e svanisce */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 8px 24px #0004;
+    opacity: 0;
+    transform: translate(-50%, 20px);
+    transition: opacity .25s, transform .3s var(--bounce);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast[hidden] { display: none; }
+
+  @media (max-width: 560px) {
+    .email-box { padding-left: 16px; }
+    .email { font-size: .95rem; }
+    .copy { width: 38px; height: 38px; }
+  }
 </style>

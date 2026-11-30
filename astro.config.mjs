@@ -9,6 +9,7 @@ export default defineConfig({
   // Quando il sito va online, metti qui il suo indirizzo definitivo
   // (serve per i link canonici e la sitemap).
   // site: 'https://your-domain.com',
+  site: 'https://0pow-pow0.github.io',
 
   integrations: [contentMedia()],
 

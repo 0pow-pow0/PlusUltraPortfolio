@@ -34,8 +34,9 @@
   },
   "contact": {
     "title": "Contatti",
-    "email": "nome@esempio.it",
-    "cta": "Scrivimi"
+    "email": "raffaele.castania.04@gmail.com",
+    "copy": "Copia l’email",
+    "copied": "Email copiata con successo"
   },
   "footer": {
     "text": "Fatto con ♥"

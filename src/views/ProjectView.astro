@@ -218,7 +218,18 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
   }
 
   .kicker { margin: 0 0 6px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; color: var(--c); }
-  h1 { color: var(--c); font-size: clamp(2.2rem, 5.5vw, 3.4rem); margin-bottom: 12px; }
+  /* Colonna del testo: spazio in più a destra, così titolo e sommario non toccano il bordo */
+  .info { min-width: 0; padding-right: 24px; }
+  /* Titolo dimensionato per la colonna accanto all'immagine; le parole troppo lunghe
+     vanno a capo con il trattino solo se proprio non ci stanno */
+  h1 {
+    color: var(--c);
+    font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+    line-height: 1.1;
+    margin-bottom: 12px;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
   .summary { margin: 0 0 18px; font-size: 1.15rem; }
 
   .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -238,6 +249,9 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
   @media (max-width: 1000px) {
     .bottom, .stats, .links { flex-wrap: wrap; justify-content: center; }
     .intro { grid-template-columns: 1fr; padding: 28px; gap: 24px; }
+    /* Qui il testo è sotto l'immagine e il margine della card basta già */
+    .info { padding-right: 0; }
+    h1 { font-size: clamp(2.2rem, 5.5vw, 3.4rem); }
   }
   @media (max-width: 560px) {
     .intro { text-align: center; padding: 22px; }

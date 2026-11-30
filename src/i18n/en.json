@@ -34,8 +34,9 @@
   },
   "contact": {
     "title": "Contact",
-    "email": "name@example.com",
-    "cta": "Write to me"
+    "email": "raffaele.castania.04@gmail.com",
+    "copy": "Copy email",
+    "copied": "Email copied successfully"
   },
   "footer": {
     "text": "Made with ♥"
