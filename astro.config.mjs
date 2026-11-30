@@ -10,6 +10,7 @@ export default defineConfig({
   // (serve per i link canonici e la sitemap).
   // site: 'https://your-domain.com',
   site: 'https://0pow-pow0.github.io',
+  base: "/PlusUltraPortfolio"
 
   integrations: [contentMedia()],
 
