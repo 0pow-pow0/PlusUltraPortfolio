@@ -1,7 +1,9 @@
 ---
 /** BARRA IN ALTO: icone di navigazione, orologio, avatar, cambio lingua. */
+import { Image } from 'astro:assets';
 import LanguageSwitch from './LanguageSwitch.astro';
 import { useTranslations, homeUrl, locales, type Lang } from '../i18n';
+import avatar from '../assets/Deku.png';
 
 interface Props {
   lang: Lang;
@@ -34,7 +36,9 @@ const links = [
       <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" />
     </svg>
     <span class="clock" data-locale={locales[lang]}>--:--</span>
-    <div class="ava" aria-hidden="true">🌸</div>
+    <div class="ava" aria-hidden="true">
+      <Image src={avatar} alt="" widths={[40, 80]} sizes="40px" loading="eager" />
+    </div>
   </div>
 </header>
 
@@ -93,15 +97,17 @@ const links = [
     letter-spacing: .08em;
     color: var(--ink);
   }
+  /* Avatar: Deku su un cerchio verde sfumato (chiaro al centro, più intenso ai bordi) */
   .ava {
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    background: radial-gradient(#ffd6e8, #ff8fb8);
+    background: radial-gradient(#e2f7ec, #6fcf9f);
     display: grid;
     place-items: center;
-    font-size: 1.3rem;
+    overflow: hidden;
   }
+  .ava :global(img) { width: 82%; height: auto; display: block; }
 
   @media (max-width: 560px) {
     .bar { flex-wrap: nowrap; gap: 8px; margin: 10px 3vw 0; padding: 8px 12px; border-radius: 18px; }
@@ -110,7 +116,7 @@ const links = [
     .sys { gap: 8px; }
     .sys svg { width: 16px; height: 16px; }
     .clock { font-size: .85rem; letter-spacing: .02em; }
-    .ava { width: 34px; height: 34px; font-size: 1rem; }
+    .ava { width: 34px; height: 34px; }
   }
   @media (max-width: 400px) {
     .sys svg, .clock { display: none; }
