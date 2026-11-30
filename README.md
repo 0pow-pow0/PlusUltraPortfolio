@@ -130,7 +130,10 @@ I file `en.md` / `it.md` si possono scrivere direttamente in Obsidian. Il sito c
 | `![[foto.webp]]`, `![[foto.webp\|300]]`, `![[foto.webp\|300x200]]` | Immagine ottimizzata. Il file viene cercato **per nome** in tutte le sottocartelle del progetto |
 | `![[clip.mp4]]` | Video muto in loop, che parte quando entra nello schermo |
 | `[[#Sezione]]`, `[[#Sezione\|testo]]`, `[[Nota#Sezione\|testo]]` | Link alla sezione della stessa pagina |
-| `[[Altra nota]]` | Testo semplice (le altre note non esistono sul sito) |
+| `[[Rumble Smash]]`, `[[rumble-smash\|testo]]`, `[[projects/rumble-smash/en]]` | Link alla pagina di **un altro progetto**, nella stessa lingua del testo. Il progetto si riconosce dal nome della cartella o dal titolo; maiuscole, spazi e trattini non contano |
+| `[[Rumble Smash#La palla]]` | Link a una sezione della pagina di un altro progetto (scrivi il titolo nella lingua di quella pagina) |
+| `[[Altra nota]]` | Testo semplice, se non corrisponde a nessun progetto (o se il progetto è `draft`) |
+| `[testo](/projects/rumble-smash/)` | Link Markdown normale: se inizia con `/`, il prefisso del sito (`/PlusUltraPortfolio`) viene aggiunto da solo. Porta sempre all'indirizzo scritto, quindi per i progetti è meglio `[[...]]`, che sceglie la lingua giusta |
 | `> [!NOTE] Titolo`, `> [!WARNING]`… | Callout colorato come in Obsidian |
 | `> [!TIP]-` / `> [!TIP]+` | Callout pieghevole, chiuso o aperto |
 | `%% testo %%` | Commento: visibile in Obsidian, **non** sul sito. Ideale per i TODO |

@@ -152,7 +152,7 @@ I had to copy and paste to recreate an FSM for every entity :(.
 <mark style="background: #FFF3A3A6;">Aura gained: 100 🔥.</mark>
 
 ## ⚽ The ball
-### Overview #FiniteStateMachine #ScriptableObjects 
+### Overview
 The ball was clearly one of the most important parts of the game: physics and feedback had to be on the same wavelength, otherwise the player could have had an experience that was too frustrating or not intuitive enough.
 Let's look at the features that make the Rumble Smash ball **unique!**
 

@@ -1,0 +1,367 @@
+---
+/**
+ * INDICE DELLA PAGINA PROGETTO
+ * Pulsante fisso in basso a destra che apre un pannello con i titoli del testo,
+ * annidati come nel Markdown (#, ##, ###…). Ogni titolo con sottotitoli ha una freccia
+ * per aprirli. La sezione che stai leggendo è evidenziata.
+ *
+ * L'elenco viene costruito nel browser leggendo i titoli già presenti nella pagina,
+ * quindi nei file .md non serve scrivere niente in più.
+ * I titoli dentro card ```horizontal e callout non vengono inclusi.
+ */
+import { useTranslations, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang);
+---
+
+<div
+  class="outline"
+  data-outline
+  data-expand-label={t.project.outlineExpand}
+  data-collapse-label={t.project.outlineCollapse}
+  hidden
+>
+  <button
+    type="button"
+    class="toggle"
+    data-outline-toggle
+    aria-expanded="false"
+    aria-controls="outline-panel"
+  >
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path d="M4 6h16M8 12h12M12 18h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+    </svg>
+    <span>{t.project.outline}</span>
+  </button>
+
+  <div class="panel" id="outline-panel" data-outline-panel role="dialog" aria-label={t.project.outline} hidden>
+    <div class="panel-head">
+      <span class="panel-title">{t.project.outline}</span>
+      <button
+        type="button"
+        class="icon-btn"
+        data-outline-all
+        title={t.project.outlineExpandAll}
+        aria-label={t.project.outlineExpandAll}
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path d="M7 9l5-5 5 5M7 15l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <button type="button" class="icon-btn" data-outline-close title={t.project.outlineClose} aria-label={t.project.outlineClose}>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+    <nav aria-label={t.project.outline}>
+      <ul class="tree" data-outline-tree></ul>
+    </nav>
+  </div>
+</div>
+
+<script>
+  /** Sotto questo numero di titoli l'indice non serve e il pulsante non compare. */
+  const MIN_HEADINGS = 3;
+  /** Distanza dall'alto oltre la quale un titolo conta come "sezione che stai leggendo". */
+  const READING_OFFSET = 130;
+
+  type OutlineNode = {
+    heading: HTMLElement;
+    level: number;
+    children: OutlineNode[];
+    parent: OutlineNode | null;
+    li?: HTMLLIElement;
+    row?: HTMLElement;
+    sub?: HTMLUListElement;
+    arrow?: HTMLButtonElement;
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-outline]').forEach((root) => {
+    const toggle = root.querySelector<HTMLButtonElement>('[data-outline-toggle]')!;
+    const panel = root.querySelector<HTMLElement>('[data-outline-panel]')!;
+    const treeEl = root.querySelector<HTMLUListElement>('[data-outline-tree]')!;
+    const allBtn = root.querySelector<HTMLButtonElement>('[data-outline-all]')!;
+    const closeBtn = root.querySelector<HTMLButtonElement>('[data-outline-close]')!;
+    const expandLabel = root.dataset.expandLabel ?? 'Expand';
+    const collapseLabel = root.dataset.collapseLabel ?? 'Collapse';
+
+    // 1. Titoli del testo (esclusi quelli dentro card affiancate e callout)
+    const headings = [...document.querySelectorAll<HTMLElement>('.prose :is(h1, h2, h3, h4, h5, h6)')].filter(
+      (h) => h.id && !h.closest('.md-card, .callout'),
+    );
+    if (headings.length < MIN_HEADINGS) return;
+    root.hidden = false;
+
+    // 2. Albero: ogni titolo diventa figlio del titolo precedente di livello più alto
+    const roots: OutlineNode[] = [];
+    const all: OutlineNode[] = [];
+    const stack: OutlineNode[] = [];
+    for (const heading of headings) {
+      const node: OutlineNode = { heading, level: Number(heading.tagName[1]), children: [], parent: null };
+      while (stack.length && stack[stack.length - 1].level >= node.level) stack.pop();
+      node.parent = stack[stack.length - 1] ?? null;
+      (node.parent ? node.parent.children : roots).push(node);
+      stack.push(node);
+      all.push(node);
+    }
+
+    // 3. Elenco HTML
+    function setOpen(node: OutlineNode, open: boolean) {
+      if (!node.sub || !node.arrow) return;
+      node.sub.hidden = !open;
+      node.arrow.setAttribute('aria-expanded', String(open));
+      node.arrow.setAttribute('aria-label', `${open ? collapseLabel : expandLabel}: ${node.heading.textContent?.trim()}`);
+      node.li!.classList.toggle('open', open);
+    }
+
+    function build(nodes: OutlineNode[], list: HTMLUListElement) {
+      for (const node of nodes) {
+        const li = document.createElement('li');
+        const row = document.createElement('div');
+        row.className = 'row';
+
+        if (node.children.length) {
+          const arrow = document.createElement('button');
+          arrow.type = 'button';
+          arrow.className = 'arrow';
+          arrow.innerHTML =
+            '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+          arrow.addEventListener('click', () => setOpen(node, node.sub!.hidden));
+          row.append(arrow);
+          node.arrow = arrow;
+        } else {
+          const spacer = document.createElement('span');
+          spacer.className = 'spacer';
+          row.append(spacer);
+        }
+
+        const link = document.createElement('a');
+        link.href = `#${node.heading.id}`;
+        link.textContent = node.heading.textContent?.trim() ?? '';
+        link.addEventListener('click', (e) => {
+          // Scorre direttamente al titolo (rispetta lo spazio per l'header fisso)
+          // e aggiorna l'indirizzo, così il tasto "indietro" del browser funziona.
+          e.preventDefault();
+          close(false);
+          node.heading.scrollIntoView({ block: 'start' });
+          history.pushState(null, '', `#${node.heading.id}`);
+          node.heading.setAttribute('tabindex', '-1');
+          node.heading.focus({ preventScroll: true });
+        });
+        row.append(link);
+        li.append(row);
+
+        if (node.children.length) {
+          const sub = document.createElement('ul');
+          node.sub = sub;
+          build(node.children, sub);
+          li.append(sub);
+        }
+        node.li = li;
+        node.row = row;
+        list.append(li);
+        setOpen(node, false);
+      }
+    }
+    build(roots, treeEl);
+
+    // 4. Sezione che stai leggendo: l'ultimo titolo già passato sopra la soglia
+    let current: OutlineNode | null = null;
+    function updateCurrent() {
+      let found: OutlineNode | null = null;
+      for (const node of all) {
+        if (node.heading.getBoundingClientRect().top - READING_OFFSET <= 0) found = node;
+        else break;
+      }
+      if (found === current) return;
+      current?.row?.classList.remove('current');
+      current?.row?.querySelector('a')?.removeAttribute('aria-current');
+      current = found;
+      current?.row?.classList.add('current');
+      current?.row?.querySelector('a')?.setAttribute('aria-current', 'location');
+    }
+    let ticking = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          updateCurrent();
+          ticking = false;
+        });
+      },
+      { passive: true },
+    );
+    updateCurrent();
+
+    // 5. Apertura e chiusura del pannello
+    function open() {
+      updateCurrent();
+      // apre il ramo della sezione corrente
+      for (let n = current?.parent ?? null; n; n = n.parent) setOpen(n, true);
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      root.classList.add('is-open');
+      current?.row?.scrollIntoView({ block: 'center' });
+      (current?.row?.querySelector('a') ?? closeBtn).focus({ preventScroll: true });
+    }
+    function close(returnFocus = true) {
+      if (panel.hidden) return;
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      root.classList.remove('is-open');
+      if (returnFocus) toggle.focus();
+    }
+
+    toggle.addEventListener('click', () => (panel.hidden ? open() : close()));
+    closeBtn.addEventListener('click', () => close());
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+    document.addEventListener('click', (e) => {
+      if (!panel.hidden && !root.contains(e.target as Node)) close(false);
+    });
+
+    // Espandi / chiudi tutto
+    allBtn.addEventListener('click', () => {
+      const withChildren = all.filter((n) => n.sub);
+      const openAll = withChildren.some((n) => n.sub!.hidden);
+      withChildren.forEach((n) => setOpen(n, openAll));
+    });
+  });
+</script>
+
+<style>
+  .outline[hidden] { display: none; }
+
+  /* Pulsante fisso in basso a destra, nel colore del progetto (--c) */
+  .toggle {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--c, var(--red));
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 0 color-mix(in srgb, var(--c, var(--red)) 65%, #000), 0 8px 20px #0003;
+    transition: transform .15s var(--bounce);
+  }
+  .toggle:hover { transform: translateY(-2px); }
+  .toggle:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .is-open .toggle { transform: translateY(1px); }
+
+  /* Pannello */
+  .panel {
+    position: fixed;
+    right: 22px;
+    bottom: 82px;
+    z-index: 40;
+    width: min(320px, calc(100vw - 44px));
+    max-height: min(70vh, 560px);
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 0 0 1px #0000000f, 0 16px 40px #0000002e;
+    overflow: hidden;
+  }
+  .panel[hidden] { display: none; }
+
+  .panel-head {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 10px 10px 16px;
+    border-bottom: 1px solid #0000000f;
+  }
+  .panel-title { flex: 1; font-weight: 600; color: var(--ink); }
+  .icon-btn {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .icon-btn:hover { background: var(--soft); color: var(--ink); }
+
+  nav { overflow-y: auto; padding: 8px 8px 12px; overscroll-behavior: contain; }
+
+  /* Albero dei titoli (creato dallo script, quindi gli stili sono :global) */
+  .tree, .tree :global(ul) { list-style: none; margin: 0; padding: 0; }
+  .tree :global(ul) {
+    margin-left: 14px;
+    padding-left: 6px;
+    border-left: 2px solid color-mix(in srgb, var(--c, var(--red)) 25%, #fff);
+  }
+  .tree :global(ul[hidden]) { display: none; }
+
+  .tree :global(.row) {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    border-radius: 10px;
+  }
+  .tree :global(.row:hover) { background: var(--soft); }
+  .tree :global(.row.current) { background: color-mix(in srgb, var(--c, var(--red)) 14%, #fff); }
+  .tree :global(.row.current a) { color: color-mix(in srgb, var(--c, var(--red)) 70%, #000); font-weight: 600; }
+
+  .tree :global(.arrow), .tree :global(.spacer) { flex: none; width: 26px; height: 26px; }
+  .tree :global(.arrow) {
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .tree :global(.arrow:hover) { background: #fff; color: var(--ink); }
+  .tree :global(.arrow svg) { transition: transform .15s; }
+  .tree :global(li.open > .row .arrow svg) { transform: rotate(90deg); }
+
+  .tree :global(a) {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 6px 5px 2px;
+    color: var(--ink);
+    font-size: .9rem;
+    line-height: 1.3;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .tree :global(a:focus-visible) { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: 8px; }
+
+  /* Su mobile il pannello sale dal basso e occupa quasi tutta la larghezza */
+  @media (max-width: 560px) {
+    .toggle { right: 14px; bottom: 14px; padding: 10px 16px; }
+    .panel {
+      left: 10px;
+      right: 10px;
+      bottom: 70px;
+      width: auto;
+      max-height: 75vh;
+    }
+    .tree :global(a) { font-size: 1rem; padding: 8px 6px 8px 2px; }
+    .tree :global(.arrow), .tree :global(.spacer) { width: 34px; height: 34px; }
+  }
+
+  @media print { .outline { display: none; } }
+</style>

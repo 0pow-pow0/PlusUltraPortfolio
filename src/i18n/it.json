@@ -56,7 +56,12 @@
     "person": "persona",
     "people": "persone",
     "youtube": "Guarda su YouTube",
-    "github": "Codice su GitHub"
+    "github": "Codice su GitHub",
+    "outline": "Indice",
+    "outlineExpandAll": "Espandi o chiudi tutto",
+    "outlineClose": "Chiudi indice",
+    "outlineExpand": "Mostra sottosezioni",
+    "outlineCollapse": "Nascondi sottosezioni"
   },
   "language": {
     "switchTo": "Read in English",

@@ -140,7 +140,7 @@ int WorldCoordsToGridY(float y)
 Ho scelto una griglia logica perché un gioco a blocchi deve ragionare in celle, non in pixel. È il modo più affidabile per sapere se un tetramino può entrare in uno spazio, se ha toccato il fondo e se una riga è completa. Il transform da solo non è una base sicura per le regole: dipende da trasformazioni, pivot e arrotondamenti.
 
 ## 🎫 Event-driven design again...
-Questo gioco è stato prodotto parallelamente a Rumble Smash [[!TODO LINKA A RUMBLE SMASH SINGLE PAGE]], dunque, molti pattern/architetture usati in RS sono presenti anche qui, come proprio questo qui!. Vediamo il motivo per cui l'ho usato.
+Questo gioco è stato prodotto parallelamente a [[projects/rumble-smash/it#🎫 Event-driven come obiettivo|Rumble Smash]], dunque, molti pattern/architetture usati in RS sono presenti anche qui, come proprio questo qui!. Vediamo il motivo per cui l'ho usato.
 
 ### 🧭 **CONTEXT!**
 Come in qualunque gioco, una singola azione, ad esempio io che piazzo un pezzo, può generare una catena di eventi, audio, particelle, animazioni, aggiornamenti della ui o aggiornamenti della logica di gameplay.
@@ -339,7 +339,7 @@ L'algoritmo definito "pouch algorithm" è utile per non affidare l'estrazione di
 
 La funziona `CheckAndCreateNewPouch` costruisce una lista mescolando i sette prefab dei tetramini con `OrderBy` su un valore casuale. Aggiunge un ottavo elemento casuale come ponte verso la pouch successiva, generato separatamente dagli altri 7. Quando tutti i 7 pezzi vengono utilizzato, l'8 pezzo viene utilizzato come riferimento per ricomporre gli altri sei tetramini e prepara di nuovo l'elemento ponte. In questo modo ciascun ciclo di sette pezzi mantiene la varietà completa, mentre la coda resta pronta per l'anteprima in UI.
 
-Aura Farmata 100. !TODO
+Aura Farmata 100.
 
 `CreateNewPiece` istanzia il prefab previsto, lo mette sotto il wrapper dei pezzi, verifica subito se lo spawn collide con un blocco già fissato e, in quel caso, attiva il game over. Se lo spawn è valido, emette l'evento che aggiorna la UI del prossimo tetramino. La generazione è quindi collegata al ciclo partita ma non si mescola con l'interfaccia.
 

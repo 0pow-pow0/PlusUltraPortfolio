@@ -9,6 +9,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/markdown.css';
 import YouTubeIcon from '../components/icons/YouTubeIcon.astro';
 import GitHubIcon from '../components/icons/GitHubIcon.astro';
+import ProjectOutline from '../components/projects/ProjectOutline.astro';
 import { useTranslations, homeUrl, projectUrl, type Lang } from '../i18n';
 import type { Project } from '../lib/projects';
 import { formatDuration, formatTeam } from '../lib/format';
@@ -117,6 +118,9 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
     >
       <Content />
     </div>
+
+    <!-- Pulsante "Indice" in basso a destra (compare solo se il testo ha almeno 3 titoli) -->
+    <ProjectOutline lang={lang} />
   </article>
 </BaseLayout>
 

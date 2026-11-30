@@ -141,7 +141,7 @@ int WorldCoordsToGridY(float y)
 I chose a logical grid because a block game has to reason in cells, not pixels. It's the most reliable way to know whether a tetromino fits into a space, whether it has hit the bottom and whether a row is complete. The transform alone isn't a safe foundation for the rules: it depends on transformations, pivots and rounding.
 
 ## 🎫 Event-driven design again...
-This game was made in parallel with Rumble Smash [[!TODO LINK TO RUMBLE SMASH SINGLE PAGE]], so many patterns/architectures used in RS are also present here, like this very one! Let's see why I used it.
+This game was made in parallel with [[projects/rumble-smash/en#🎫 Event-driven as a goal|Rumble Smash]], so many patterns/architectures used in RS are also present here, like this very one! Let's see why I used it.
 
 ### 🧭 **CONTEXT!**
 As in any game, a single action, for example me placing a piece, can trigger a chain of events: audio, particles, animations, UI updates or gameplay logic updates.
@@ -340,7 +340,7 @@ The so-called "pouch algorithm" is useful to avoid leaving the draw of each piec
 
 The `CheckAndCreateNewPouch` function builds a list by shuffling the seven tetromino prefabs with `OrderBy` on a random value. It adds an eighth random element as a bridge to the next pouch, generated separately from the other 7. When all 7 pieces have been used, the 8th piece is used as a reference to rebuild the other six tetrominoes, and the bridge element is prepared again. This way each cycle of seven pieces keeps full variety, while the queue stays ready for the UI preview.
 
-Aura Farmed 100. !TODO
+Aura Farmed 100.
 
 `CreateNewPiece` instantiates the expected prefab, puts it under the pieces wrapper, immediately checks whether the spawn collides with an already-locked block and, if so, triggers game over. If the spawn is valid, it fires the event that updates the next-tetromino UI. Generation is therefore tied to the match loop but doesn't get mixed up with the interface.
 
