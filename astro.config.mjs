@@ -3,14 +3,13 @@ import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import contentMedia from './src/integrations/content-media';
 import { remarkPlugins, rehypePlugins, shikiTransformers } from './src/lib/markdown';
+import { SITE, BASE } from './site.config.mjs';
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
-  // Quando il sito va online, metti qui il suo indirizzo definitivo
-  // (serve per i link canonici e la sitemap).
-  // site: 'https://your-domain.com',
-  site: 'https://0pow-pow0.github.io',
-  base: "/PlusUltraPortfolio",
+  // Indirizzo del sito online: si modifica in site.config.mjs
+  site: SITE,
+  base: BASE,
 
   integrations: [contentMedia()],
 

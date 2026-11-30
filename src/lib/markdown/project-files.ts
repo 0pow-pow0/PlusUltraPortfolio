@@ -5,12 +5,16 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { withBase } from '../../../site.config.mjs';
 
 /** Cartella che contiene tutti i progetti. */
 export const PROJECTS_DIR = path.resolve('src/content/projects');
 
-/** Indirizzo pubblico da cui vengono serviti i video dei progetti. */
-export const MEDIA_URL_PREFIX = '/media/projects/';
+/** Cartella dei video dei progetti dentro il sito finale (dist/media/projects/...). */
+export const MEDIA_PATH = '/media/projects/';
+
+/** Indirizzo pubblico dei video, con la sottocartella del sito (es. /PlusUltraPortfolio/media/projects/). */
+export const MEDIA_URL_PREFIX = withBase(MEDIA_PATH);
 
 export const VIDEO_EXTENSIONS = /\.(mp4|webm|mov|m4v|ogv)$/i;
 export const IMAGE_EXTENSIONS = /\.(png|jpe?g|gif|webp|avif|svg)$/i;

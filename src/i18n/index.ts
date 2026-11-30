@@ -8,6 +8,7 @@
  */
 import en from './en.json';
 import it from './it.json';
+import { withBase } from '../../site.config.mjs';
 
 export const languages = {
   en: 'English',
@@ -42,14 +43,19 @@ function prefix(lang: Lang) {
   return lang === defaultLang ? '' : `/${lang}`;
 }
 
+/**
+ * Tutti gli indirizzi passano da withBase, che aggiunge la sottocartella del sito
+ * (es. /PlusUltraPortfolio su GitHub Pages, vedi site.config.mjs).
+ */
+
 /** Indirizzo della home in una lingua. */
 export function homeUrl(lang: Lang) {
-  return `${prefix(lang)}/`;
+  return withBase(`${prefix(lang)}/`);
 }
 
 /** Indirizzo della pagina di un progetto in una lingua. */
 export function projectUrl(lang: Lang, slug: string) {
-  return `${prefix(lang)}/${projectsSegment[lang]}/${slug}/`;
+  return withBase(`${prefix(lang)}/${projectsSegment[lang]}/${slug}/`);
 }
 
 /** L'altra lingua rispetto a quella data (con due lingue serve al pulsante EN/IT). */
