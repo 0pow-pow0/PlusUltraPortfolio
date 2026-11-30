@@ -7,7 +7,7 @@ color: "#e0529c"
 #   header → facoltativa, immagine accanto alla sinossi nella pagina; se manca si usa "card"
 images:
   card: ./Assets/GameOver Cropped.jpg
-  header: ./Assets/GameOver.Jpg
+  header: ./Assets/GameOver.jpg
 tags: [Unity, Global Game Jam, Upcoming]
 
 duration:

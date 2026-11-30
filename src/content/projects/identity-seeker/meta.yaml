@@ -7,7 +7,7 @@ color: "#e0529c"
 #   header → facoltativa, immagine accanto alla sinossi nella pagina; se manca si usa "card"
 images:
   card: ./Assets/SplashScreen.png
-  header: ./Assets/Splashscreen.png
+  header: ./Assets/SplashScreen.png
 tags: [Unity, Upcoming]
 
 duration:

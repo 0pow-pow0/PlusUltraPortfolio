@@ -181,6 +181,13 @@ cartelle del progetto (es. esportazioni HTML) non finiscono online.
 **Se modifichi un plugin** in `src/lib/markdown/`, avvia con `npm run dev:fresh`: Astro tiene in
 cache le pagine già elaborate e senza svuotarla non vedresti la modifica.
 
+## Attenzione alle maiuscole nei nomi dei file
+
+Windows non distingue `Foto.PNG` da `foto.png`, ma GitHub Pages compila il sito su Linux, che li
+considera file diversi. In `meta.yaml` scrivi i percorsi delle immagini **esattamente** come il nome
+del file, maiuscole ed estensione comprese. `npm run build` esegue prima `npm run check:images`, che
+controlla tutti i percorsi di `images` e si ferma indicando quale correggere.
+
 ## Attenzione alla sintassi YAML
 
 Se un testo nella parte tra `---` (o in un file `.yaml`) contiene i due punti `:`, **mettilo tra virgolette**:

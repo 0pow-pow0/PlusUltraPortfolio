@@ -6,8 +6,8 @@ color: "#e0529c"
 #   card   → OBBLIGATORIA, copertina della card in homepage (verticale 3:4)
 #   header → facoltativa, immagine accanto alla sinossi nella pagina; se manca si usa "card"
 images:
-  card: ./Assets/Miniatura.png
-  header: ./Assets/Miniatura.png
+  card: ./Assets/Miniatura.PNG
+  header: ./Assets/Miniatura.PNG
 tags: [Unreal Engine, Upcoming]
 
 duration:
