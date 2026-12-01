@@ -8,7 +8,7 @@ color: "#e0529c"
 images:
   card: ./Assets/ToyorunCentered.png
   header: ./Assets/ToyorunCentered.png
-tags: [Unity]
+tags: [Unity, Upcoming]
 
 duration:
   value: 3
