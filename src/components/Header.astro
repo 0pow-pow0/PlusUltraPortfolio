@@ -15,6 +15,11 @@ const t = useTranslations(lang);
 const home = homeUrl(lang);
 
 // Le voci del menu: per aggiungerne una, aggiungi una riga qui.
+// Testo al centro: "Ultimo aggiornamento · 2 dic 2026", diviso in lettere per animarle una a una
+// Il testo è scritto per intero in src/i18n/it.json e en.json → "nav.newsText"
+const updateText = t.nav.newsText;
+const updateLetters = [...updateText];
+
 const links = [
   { href: `${home}#top`, icon: '🏠', label: t.nav.home },
   { href: `${home}#about`, icon: '🙋', label: t.nav.about },
@@ -29,6 +34,21 @@ const links = [
       <a class="ic" href={l.href} title={l.label} aria-label={l.label}>{l.icon}</a>
     ))}
   </nav>
+
+  <!-- Ultimo aggiornamento, al centro: ogni lettera saltella e cambia colore (arcobaleno).
+       Su schermi stretti il testo scorre come la riga di un telegiornale: per farlo scorrere
+       senza interruzioni ce n'è una seconda copia (.copy) che si vede solo lì. -->
+  <p class="update">
+    <span class="sr-only">{updateText}</span>
+    <span class="track" aria-hidden="true">
+      {[0, 1].map((copy) => (
+        <span class:list={['letters', { copy: copy === 1 }]}>
+          {updateLetters.map((ch, i) => <span style={`--i:${i}`}>{ch === ' ' ? ' ' : ch}</span>)}
+        </span>
+      ))}
+    </span>
+  </p>
+
   <div class="sys">
     <LanguageSwitch lang={lang} alternates={alternates} />
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
@@ -53,6 +73,20 @@ const links = [
     tick();
     setInterval(tick, 30_000);
   }
+  // Ultimo aggiornamento: scorre solo se il testo intero non entra nello spazio disponibile
+  const update = document.querySelector<HTMLElement>('.update');
+  const firstCopy = update?.querySelector<HTMLElement>('.letters:not(.copy)');
+  if (update && firstCopy) {
+    const check = () => {
+      const padding = parseFloat(getComputedStyle(firstCopy).paddingRight) || 0;
+      const textWidth = firstCopy.getBoundingClientRect().width - padding;
+      update.classList.toggle('is-scrolling', textWidth > update.clientWidth + 1);
+    };
+    new ResizeObserver(check).observe(update);
+    addEventListener('resize', check);
+    document.fonts?.ready.then(check); // il font Fredoka cambia la larghezza del testo
+    check();
+  }
 </script>
 
 <style>
@@ -71,6 +105,78 @@ const links = [
     z-index: 5;
   }
   nav { display: flex; gap: 12px; }
+
+  /* Testo al centro (nav.newsText): occupa SOLO lo spazio libero tra icone e orologio.
+     Se il testo ci sta resta fermo e centrato, altrimenti scorre (classe .is-scrolling). */
+  .update {
+    margin: 0;
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    padding: 8px 0 2px; /* spazio per il saltello delle lettere */
+    font-weight: 700;
+    font-size: .95rem;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  /* Schermi larghi: tre colonne (icone | testo | orologio). Le colonne ai lati hanno la stessa
+     larghezza, così il testo è al centro esatto della barra. La colonna centrale NON dipende
+     dalla lunghezza del testo: è lo spazio libero, e se il testo non ci sta scorre. */
+  @media (min-width: 761px) {
+    .bar {
+      display: grid;
+      grid-template-columns: minmax(max-content, 1fr) minmax(0, 2fr) minmax(max-content, 1fr);
+    }
+    .sys { justify-self: end; }
+  }
+  .letters > span {
+    display: inline-block;
+    /* hop = saltello a onda, rainbow = colori che scorrono; il ritardo per lettera crea l'onda */
+    animation:
+      hop 1.4s ease-in-out infinite,
+      rainbow 3s linear infinite;
+    animation-delay: calc(var(--i) * 0.06s), calc(var(--i) * -0.12s);
+  }
+  @keyframes hop {
+    0%, 45%, 100% { transform: translateY(0); }
+    20% { transform: translateY(-6px); }
+  }
+  @keyframes rainbow {
+    0%, 100% { color: #e60012; }
+    17% { color: #f07800; }
+    33% { color: #e0a000; }
+    50% { color: #2bb673; }
+    67% { color: #00a7e0; }
+    83% { color: #9b5de5; }
+  }
+  .track { display: inline-flex; }
+  .letters.copy { display: none; }
+
+  /* Schermi più stretti: testo un po' più piccolo */
+  @media (max-width: 900px) {
+    .update { font-size: .85rem; }
+  }
+  /* Fino a 760px lo spazio tra icone e orologio è troppo poco: il testo va su una riga sotto */
+  @media (max-width: 760px) {
+    .bar { flex-wrap: wrap; row-gap: 4px; }
+    .update { order: 3; flex: 1 1 100%; padding-top: 6px; }
+  }
+  .update.is-scrolling {
+    justify-content: flex-start;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  /* Velocità: più secondi = più lento */
+  .update.is-scrolling .track { animation: ticker 5.3s linear infinite; }
+  .update.is-scrolling .letters { padding-right: 3em; } /* spazio prima che il testo si ripeta */
+  .update.is-scrolling .letters.copy { display: inline-block; }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
   .ic {
     width: 44px;
     height: 44px;
@@ -110,7 +216,9 @@ const links = [
   .ava :global(img) { width: 82%; height: auto; display: block; }
 
   @media (max-width: 560px) {
-    .bar { flex-wrap: nowrap; gap: 8px; margin: 10px 3vw 0; padding: 8px 12px; border-radius: 18px; }
+    .bar { flex-wrap: wrap; gap: 4px 8px; margin: 10px 3vw 0; padding: 8px 12px; border-radius: 18px; }
+    /* Su telefono tra icone e orologio non c'è spazio: il testo scorre su una riga sotto */
+    .update { order: 3; flex: 1 1 100%; padding-top: 6px; font-size: .8rem; }
     nav { gap: 6px; }
     .ic { width: 34px; height: 34px; font-size: 1.05rem; }
     .sys { gap: 8px; }

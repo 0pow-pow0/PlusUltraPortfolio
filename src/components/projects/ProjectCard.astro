@@ -35,6 +35,24 @@ const badges = [
     short: formatDuration(meta.duration, lang, 'short'),
     long: `${t.project.duration}: ${formatDuration(meta.duration, lang)}`,
   },
+  // ggj: true in meta.yaml → progetto nato a una Global Game Jam
+  meta.ggj && {
+    icon: '🌍',
+    short: 'GGJ',
+    long: t.project.ggj,
+  },
+  // Documentazione disponibile: compare da sola se tra i tag NON c'è "Upcoming"
+  !meta.tags.some((tag) => tag.trim().toLowerCase() === 'upcoming') && {
+    icon: '📖',
+    short: t.project.docsBadge,
+    long: t.project.docsBadgeLong,
+  },
+  // webBuild in meta.yaml (true/false); se manca, compare quando c'è una build (`play`)
+  (meta.webBuild ?? Boolean(meta.play)) && {
+    icon: '🕹️',
+    short: t.project.play,
+    long: t.project.webBuildBadge,
+  },
 ].filter(Boolean) as Array<{ icon: string; short: string; long: string }>;
 ---
 

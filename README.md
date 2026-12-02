@@ -79,6 +79,52 @@ public/        (da creare se serve) file copiati così come sono: favicon, CV in
    `summary` nella parte tra `---` in cima.
 4. Metti immagini e video in una sottocartella (es. `Assets/`) e richiamali nel testo con `![[nome.png]]`.
 
+### Aggiungere una build web giocabile
+
+Se un progetto ha una build web, nella sua pagina compare il pulsante verde **Gioca** che porta a
+`/projects/<slug>/play/` (in italiano `/it/progetti/<slug>/gioca/`). Lì il gioco parte quando si
+preme "Avvia il gioco", con il pulsante per lo schermo intero.
+
+1. **Esporta da Unity** (File → Build Settings → WebGL). In *Player Settings → Publishing Settings*
+   imposta **Compression Format: Disabled** oppure attiva **Decompression Fallback**: GitHub Pages
+   non invia le intestazioni che servono ai file compressi `.br`/`.gz`, e senza una di queste due
+   opzioni il gioco online non parte.
+2. **Copia la cartella esportata** (quella con `index.html`, `Build/`, `TemplateData/`) **dentro la
+   cartella del progetto**, per esempio `src/content/projects/puyotetris/WebBuild/`.
+3. **Aggiungi a `meta.yaml`:**
+
+   ```yaml
+   play:
+     src: ./WebBuild   # cartella relativa a meta.yaml
+     aspect: 16/9      # proporzioni del gioco, facoltativo (default 16/9)
+   ```
+
+   Il gioco viene pubblicato all'indirizzo `/PlusUltraPortfolio/games/<slug>/`. In alternativa `src`
+   può essere una cartella dentro `public/` (`games/puyotetris`) o un indirizzo esterno, come
+   l'embed di itch.io.
+4. **Aggiungi la build a Git** (`git add src/content/projects/<slug>/WebBuild`), altrimenti su GitHub
+   mancherebbe.
+
+**Testo sotto il gioco** (comandi, istruzioni…): crea nella cartella del progetto `play-it.md` e
+`play-en.md`. Sono Markdown normali, come `it.md`/`en.md`, con un `title` facoltativo in cima:
+
+```markdown
+---
+title: Come si gioca
+---
+
+- **Muoversi:** frecce o stick sinistro
+- **Colpire la palla:** Spazio o tasto A
+```
+
+Se manca `play-it.md` si usa `play-en.md`. Se mancano entrambi, sotto il gioco compare l'avviso
+generico di `src/i18n/*.json` (`project.playDesktop`). Anche "Il gioco può impiegare qualche secondo
+a caricarsi" si modifica lì (`project.playLoading`).
+
+`npm run build` controlla che `index.html` esista con le maiuscole giuste e che sia nel repository.
+Su GitHub ogni file può pesare al massimo 100 MB: se la build è più grande, pubblicala su itch.io e
+metti in `src` l'indirizzo "embed".
+
 ### Immagini della card e della sinossi
 
 In `meta.yaml`, con percorsi relativi al file stesso:

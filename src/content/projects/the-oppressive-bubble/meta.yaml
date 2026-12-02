@@ -15,6 +15,7 @@ duration:
   unit: weeks           # days | weeks | months | years
 
 team: 8                # persone nel team: togli il # e metti il numero giusto
+ggj: true              # true = nato a una Global Game Jam (etichetta "🌍 GGJ" sulla card)
 
 # Pulsanti nell'intestazione della pagina (togli il # e metti il link)
 links:

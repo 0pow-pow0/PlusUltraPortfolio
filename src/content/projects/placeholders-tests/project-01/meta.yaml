@@ -21,6 +21,7 @@ duration:
   unit: months
 
 team: 4                  # persone nel team (1 = progetto in solitaria)
+ggj: false              # true = nato a una Global Game Jam (etichetta "🌍 GGJ" sulla card)
 
 # Pulsanti nell'intestazione della pagina: compaiono solo quelli compilati
 links:

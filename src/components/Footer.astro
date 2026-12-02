@@ -1,15 +1,23 @@
 ---
+/**
+ * FOOTER: "Fatto con ♥ · Ultimo aggiornamento: 2 dic 2026"
+ * - testo ed etichetta si modificano in src/i18n/*.json → "footer"
+ * - la data è quella dell'ultimo commit Git, si aggiorna da sola (vedi src/lib/site-info.ts)
+ */
 import { useTranslations, type Lang } from '../i18n';
+import { lastUpdate, formatLastUpdate } from '../lib/site-info';
 
 interface Props {
   lang: Lang;
 }
 
-const t = useTranslations(Astro.props.lang);
-const year = new Date().getFullYear();
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
-<footer>{t.footer.text} · {year}</footer>
+<footer>
+  {t.footer.text} · {t.footer.lastUpdate}:{' '}<time datetime={lastUpdate.toISOString()}>{formatLastUpdate(lang)}</time>
+</footer>
 
 <style>
   footer { text-align: center; padding: 40px 6vw; color: var(--muted); }

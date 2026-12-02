@@ -65,6 +65,31 @@ const projects = defineCollection({
         .optional(),
       /** Numero di persone nel team (1 = progetto in solitaria). */
       team: z.number().int().positive().optional(),
+      /** true se il progetto è nato a una Global Game Jam: sulla card compare l'etichetta "🌍 GGJ". */
+      ggj: z.boolean().default(false),
+      /**
+       * Etichetta "🕹️ Gioca" sulla card in homepage (build web disponibile).
+       *   true  → l'etichetta compare
+       *   false → l'etichetta non compare
+       *   riga assente → compare da sola se il progetto ha il campo `play`
+       */
+      webBuild: z.boolean().optional(),
+      /**
+       * Build web giocabile del progetto. Se c'è, nella pagina compare il pulsante "Gioca"
+       * che porta a una pagina dedicata con il gioco.
+       *   src    → cartella della build dentro public/ (es. "games/puyotetris")
+       *            oppure un indirizzo esterno (es. la pagina "embed" di itch.io)
+       *   aspect → proporzioni del gioco, larghezza / altezza (default 16/9)
+       */
+      play: z
+        .object({
+          src: z.string(),
+          aspect: z
+            .string()
+            .regex(/^\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?$/, 'Scrivi le proporzioni come "16/9" o "4/3"')
+            .default('16/9'),
+        })
+        .optional(),
       /** Pulsanti nell'intestazione della pagina: compaiono solo quelli compilati. */
       links: z
         .object({
@@ -92,6 +117,23 @@ const projectTexts = defineCollection({
   }),
 });
 
+/**
+ * Testo sotto il gioco nella pagina "Gioca" (comandi, istruzioni…), facoltativo:
+ * src/content/projects/<slug>/play-en.md e play-it.md. Markdown normale, come en.md/it.md.
+ */
+const playTexts = defineCollection({
+  loader: glob({
+    pattern: '*/play-{en,it}.md',
+    base: PROJECTS_DIR,
+    // id = "<slug>/<lingua>", es. "rumble-smash/it"
+    generateId: ({ entry }) => entry.replace(/\\/g, '/').replace(/play-(en|it)\.md$/, '$1'),
+  }),
+  schema: z.object({
+    /** Titolo facoltativo sopra il testo (es. "Comandi"). */
+    title: z.string().optional(),
+  }),
+});
+
 /** Categorie della libreria (le tab): src/data/categories.yaml */
 const categories = defineCollection({
   loader: file('./src/data/categories.yaml', { parser: yamlList }),
@@ -111,4 +153,4 @@ const skills = defineCollection({
   }),
 });
 
-export const collections = { projects, projectTexts, categories, skills };
+export const collections = { projects, projectTexts, playTexts, categories, skills };

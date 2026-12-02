@@ -152,7 +152,7 @@ Dovevo copiare ed incollare per ricreare una FSM di ogni entità :(.
 <mark style="background: #FFF3A3A6;">Aura guadagnata: 100 🔥.</mark>
 
 ## ⚽ La palla
-### In generale 
+### In generale
 La palla era chiaramente una delle parti più importanti del gioco, fisica e feedback dovevano viaggiare alla stessa frequenza d'onda, altrimenti il giocatore avrebbe potuto vivere un'esperienza troppo frustrante o poco intuitiva.
 Analizziamo le peculiarità che rendono la palla di rumble smash **unica!**
 

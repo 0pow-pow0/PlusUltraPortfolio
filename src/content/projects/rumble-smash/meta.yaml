@@ -8,15 +8,20 @@ color: "#e0529c"
 images:
   card: ./Assets/Title 2.png
   header: ./Assets/Miniatura.png
-tags: [Unity]
+tags: [Unity, Multiplayer]
 
 duration:
   value: 3
   unit: months           # days | weeks | months | years
 
 team: 1                # persone nel team: togli il # e metti il numero giusto
+ggj: false              # true = nato a una Global Game Jam (etichetta "🌍 GGJ" sulla card)
 
 # Pulsanti nell'intestazione della pagina (togli il # e metti il link)
 links:
   youtube: https://youtu.be/zlRxOhOqhFQ?si=5iMx2OJ8uELPbL8r
   github: https://github.com/0pow-pow0/RumbleSmash
+  
+play:
+  src: ./Build         # relativo a meta.yaml, come le immagini
+  aspect: 16/9

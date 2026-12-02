@@ -71,6 +71,23 @@ function checkExact(baseDir, relativePath) {
   return null;
 }
 
+/** Come checkExact, ma per un file dentro public/ (senza il controllo su Git: le build si aggiungono a parte). */
+function checkExactPublic(relativePath) {
+  let current = path.resolve('public');
+  for (const part of relativePath.split('/').filter(Boolean)) {
+    const entries = fs.existsSync(current) ? fs.readdirSync(current) : [];
+    if (entries.includes(part)) {
+      current = path.join(current, part);
+      continue;
+    }
+    const sameIgnoringCase = entries.find((e) => e.toLowerCase() === part.toLowerCase());
+    return sameIgnoringCase
+      ? `maiuscole/minuscole diverse: "${part}" → sul disco si chiama "${sameIgnoringCase}"`
+      : `"${part}" non esiste in ${path.relative(process.cwd(), current) || '.'} (copia lì la build web esportata da Unity)`;
+  }
+  return null;
+}
+
 const problems = [];
 for (const slug of fs.readdirSync(PROJECTS_DIR)) {
   const metaPath = path.join(PROJECTS_DIR, slug, 'meta.yaml');
@@ -81,6 +98,29 @@ for (const slug of fs.readdirSync(PROJECTS_DIR)) {
     if (typeof value !== 'string') continue;
     const problem = checkExact(path.dirname(metaPath), value);
     if (problem) problems.push(`  ${slug}/meta.yaml → images.${key}: ${value}\n    ${problem}`);
+  }
+
+  // Build web (campo `play`): la cartella deve esistere e contenere la pagina del gioco
+  const playSrc = meta.play?.src;
+  if (typeof playSrc === 'string' && (playSrc.startsWith('./') || playSrc.startsWith('../'))) {
+    // Cartella dentro il progetto (es. ./WebBuild): stesso controllo delle immagini, Git compreso
+    const clean = playSrc.replace(/\/+$/, '');
+    const page = clean.endsWith('.html') ? clean : `${clean}/index.html`;
+    let problem = checkExact(path.dirname(metaPath), page);
+    if (problem?.startsWith('il file non è ancora nel repository')) {
+      // Va aggiunta tutta la cartella della build, non solo index.html
+      const folder = path
+        .relative(process.cwd(), path.resolve(path.dirname(metaPath), clean.endsWith('.html') ? path.dirname(clean) : clean))
+        .split(path.sep)
+        .join('/');
+      problem = `la build non è ancora nel repository: aggiungila con  git add "${folder}"`;
+    }
+    if (problem) problems.push(`  ${slug}/meta.yaml → play.src: ${playSrc}\n    ${problem}`);
+  } else if (typeof playSrc === 'string' && !/^https?:\/\//.test(playSrc)) {
+    const clean = playSrc.replace(/^\/+|\/+$/g, '').replace(/^public\//, '');
+    const page = clean.endsWith('.html') ? clean : `${clean}/index.html`;
+    const problem = checkExactPublic(page);
+    if (problem) problems.push(`  ${slug}/meta.yaml → play.src: ${playSrc}\n    ${problem}`);
   }
 }
 

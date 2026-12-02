@@ -1,4 +1,4 @@
-order: 10
+order: 3
 status: published
 category: Unity
 color: "#e0529c"
@@ -15,8 +15,13 @@ duration:
   unit: months           # days | weeks | months | years
 
 team: 1                # persone nel team: togli il # e metti il numero giusto
+ggj: false              # true = nato a una Global Game Jam (etichetta "🌍 GGJ" sulla card)
 
 # Pulsanti nell'intestazione della pagina (togli il # e metti il link)
 links:
   youtube: https://youtu.be/zlRxOhOqhFQ?si=5iMx2OJ8uELPbL8r
   github: https://github.com/0pow-pow0/RumbleSmash
+
+play:
+  src: ./Build
+  aspect: 16/9

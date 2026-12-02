@@ -1,0 +1,237 @@
+---
+/**
+ * PAGINA "GIOCA" DI UN PROGETTO (uguale per tutte le lingue).
+ * Mostra la build web indicata nel campo `play` di meta.yaml dentro un riquadro.
+ * Il gioco viene caricato solo quando premi "Avvia il gioco": così la pagina si apre
+ * subito, non scarica la build se non serve, e il clic sblocca l'audio del gioco.
+ */
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/markdown.css';
+import { useTranslations, projectUrl, playUrl, type Lang } from '../i18n';
+import { gameUrl } from '../lib/games';
+import type { Project } from '../lib/projects';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+}
+
+const { lang, project } = Astro.props;
+const { meta, text } = project;
+const t = useTranslations(lang);
+
+const play = meta.play!;
+const src = gameUrl(play.src, project.slug);
+// "16/9" → proporzioni per il CSS e rapporto numerico (per non superare l'altezza dello schermo)
+const [aspectW, aspectH] = play.aspect.split('/').map((n) => Number(n.trim()));
+const stageStyle = `aspect-ratio: ${aspectW} / ${aspectH}; --ratio: ${aspectW / aspectH}`;
+
+const alternates = {
+  en: playUrl('en', project.slug),
+  it: playUrl('it', project.slug),
+};
+
+// Testo sotto il gioco: play-it.md / play-en.md del progetto (se manca l'italiano si usa l'inglese).
+// Se non c'è nessuno dei due, restano gli avvisi generici di en.json / it.json.
+const playText =
+  (await getEntry('playTexts', `${project.slug}/${lang}`)) ??
+  (lang !== 'en' ? await getEntry('playTexts', `${project.slug}/en`) : undefined);
+const PlayContent = playText ? (await render(playText)).Content : undefined;
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${t.project.play} · ${text.data.title}`}
+  description={text.data.summary}
+  alternates={alternates}
+>
+  <article class="play" style={`--c:${meta.color}`}>
+    <a class="back" href={projectUrl(lang, project.slug)}>← {t.project.playBack}</a>
+
+    <header class="head">
+      <p class="kicker">{t.project.play}</p>
+      <h1>{text.data.title}</h1>
+    </header>
+
+    <div class="stage" data-stage style={stageStyle}>
+      <!-- Copertina con il pulsante: il gioco vero viene inserito al clic (vedi script) -->
+      <div class="cover" data-cover>
+        <Image class="cover-img" src={meta.images.header ?? meta.images.card} alt="" widths={[600, 1200]} sizes="(max-width: 1200px) 95vw, 1150px" loading="eager" />
+        <button type="button" class="start" data-start data-src={src}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+          <span>{t.project.playStart}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <p class="hint">{t.project.playLoading}</p>
+      <button type="button" class="fullscreen" data-fullscreen>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>{t.project.playFullscreen}</span>
+      </button>
+    </div>
+    {PlayContent ? (
+      <section class="play-text prose" data-prose data-copy-label={t.project.copy} data-copied-label={t.project.copied}>
+        {playText?.data.title && <h2>{playText.data.title}</h2>}
+        <PlayContent />
+      </section>
+    ) : (
+      <p class="hint desktop-hint">{t.project.playDesktop}</p>
+    )}
+  </article>
+</BaseLayout>
+
+<script>
+  /**
+   * Il template web di Unity ha un riquadro di dimensione fissa (es. 960×600) e un piè di pagina.
+   * Queste regole fanno riempire al gioco tutto il riquadro della pagina; Unity adegua
+   * da solo la risoluzione. Funziona solo con le build servite dal sito stesso
+   * (con un gioco ospitato altrove, come itch.io, il browser non permette di modificarlo).
+   */
+  const FIT_UNITY_CSS = `
+    html, body { margin: 0 !important; width: 100%; height: 100%; overflow: hidden !important; background: #000; }
+    #unity-container { position: fixed !important; inset: 0 !important; left: 0 !important; top: 0 !important;
+      width: 100% !important; height: 100% !important; transform: none !important; }
+    #unity-canvas { width: 100% !important; height: 100% !important; display: block; }
+    #unity-footer { display: none !important; }
+  `;
+
+  function fitUnity(frame: HTMLIFrameElement) {
+    try {
+      const doc = frame.contentDocument;
+      if (!doc?.head || doc.getElementById('portfolio-fit-unity')) return;
+      const style = doc.createElement('style');
+      style.id = 'portfolio-fit-unity';
+      style.textContent = FIT_UNITY_CSS;
+      doc.head.append(style);
+    } catch {
+      /* gioco su un altro dominio: non si può modificare, va bene così */
+    }
+  }
+
+  // Testo sotto il gioco: pulsante "copia" sui blocchi di codice, video che partono da soli…
+  import { setupProse } from '../scripts/prose';
+  document.querySelectorAll<HTMLElement>('[data-prose]').forEach(setupProse);
+
+  document.querySelectorAll<HTMLElement>('[data-stage]').forEach((stage) => {
+    const cover = stage.querySelector<HTMLElement>('[data-cover]')!;
+    const start = stage.querySelector<HTMLButtonElement>('[data-start]')!;
+    const fullscreenBtn = stage.parentElement?.querySelector<HTMLButtonElement>('[data-fullscreen]');
+
+    // Al clic: crea l'iframe con il gioco e toglie la copertina
+    start.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = start.dataset.src!;
+      frame.title = document.querySelector('h1')?.textContent ?? 'Game';
+      frame.allow = 'autoplay; fullscreen; gamepad; xr-spatial-tracking';
+      frame.setAttribute('allowfullscreen', '');
+      frame.addEventListener('load', () => fitUnity(frame));
+      stage.append(frame);
+      cover.remove();
+      frame.focus(); // così tastiera e controller arrivano subito al gioco
+    });
+
+    // Schermo intero sul riquadro del gioco
+    fullscreenBtn?.addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else stage.requestFullscreen?.().catch(() => {});
+    });
+  });
+</script>
+
+<style>
+  .play { max-width: 1200px; margin: 0 auto; padding: 32px 4vw 56px; }
+
+  .back {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--panel);
+    transition: transform .15s var(--bounce);
+  }
+  .back:hover { transform: translateX(-4px); }
+
+  .head { margin-bottom: 16px; }
+  .kicker { margin: 0 0 2px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; color: var(--c); }
+  h1 { color: var(--c); margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+
+  /* Riquadro del gioco: proporzioni da meta.yaml (play.aspect). La larghezza si riduce
+     quando serve, così il gioco intero sta sempre nell'altezza dello schermo. */
+  .stage {
+    position: relative;
+    width: min(100%, calc((100vh - 170px) * var(--ratio, 1.7778)));
+    margin: 0 auto;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #111;
+    box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--c), 0 16px 40px #0004;
+  }
+  .stage:fullscreen { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+  .stage :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+
+  .cover { position: absolute; inset: 0; display: grid; place-items: center; }
+  .cover :global(.cover-img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.55) saturate(1.1); }
+  .start {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 30px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--c);
+    color: #fff;
+    font: inherit;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 60%, #000), 0 12px 30px #0006;
+    transition: transform .15s var(--bounce);
+  }
+  .start:hover { transform: translateY(-3px) scale(1.04); }
+  .start:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+  .hint { margin: 0; color: var(--muted); font-size: .9rem; }
+  .desktop-hint { margin-top: 6px; }
+
+  /* Testo sotto il gioco (play-en.md / play-it.md) */
+  .play-text {
+    max-width: 860px;
+    margin: 28px auto 0;
+    padding: 24px 28px;
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--c) 8%, #fff);
+  }
+  .play-text > :first-child { margin-top: 0; }
+  .play-text > :last-child { margin-bottom: 0; }
+  .fullscreen {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .15s var(--bounce);
+  }
+  .fullscreen:hover { transform: translateY(-2px); }
+
+  @media (max-width: 560px) {
+    .stage { border-radius: 12px; }
+    .start { font-size: 1rem; padding: 12px 22px; }
+  }
+</style>

@@ -7,7 +7,8 @@
     "home": "Home",
     "about": "Chi sono",
     "projects": "Progetti",
-    "contact": "Contatti"
+    "contact": "Contatti",
+    "newsText": "Ora puoi giocare i giochi direttamente nel browser! (Vedi i giochi con il tag: \"🕹️ Gioca\") "
   },
   "hero": {
     "hello": "Ciao!",
@@ -39,7 +40,8 @@
     "copied": "Email copiata con successo"
   },
   "footer": {
-    "text": "Fatto con ♥"
+    "text": "Fatto con ♥",
+    "lastUpdate": "Ultimo aggiornamento"
   },
   "project": {
     "back": "Torna ai progetti",
@@ -61,7 +63,17 @@
     "outlineExpandAll": "Espandi o chiudi tutto",
     "outlineClose": "Chiudi indice",
     "outlineExpand": "Mostra sottosezioni",
-    "outlineCollapse": "Nascondi sottosezioni"
+    "outlineCollapse": "Nascondi sottosezioni",
+    "play": "Gioca",
+    "playBack": "Torna al progetto",
+    "playFullscreen": "Schermo intero",
+    "playLoading": "Il gioco può impiegare qualche secondo a caricarsi.",
+    "playDesktop": "Si gioca meglio da computer, con tastiera o controller.",
+    "playStart": "Avvia il gioco",
+    "ggj": "Realizzato alla Global Game Jam",
+    "webBuildBadge": "Build web disponibile: si gioca nel browser",
+    "docsBadge": "Doc",
+    "docsBadgeLong": "Documentazione disponibile"
   },
   "language": {
     "switchTo": "Read in English",

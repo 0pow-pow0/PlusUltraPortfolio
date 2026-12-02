@@ -50,10 +50,10 @@ function collectHeadingIds(tree: Root) {
   return ids;
 }
 
-/** Lingua del file che stiamo elaborando: en.md → en, it.md → it. */
+/** Lingua del file che stiamo elaborando: en.md / play-en.md → en, it.md / play-it.md → it. */
 function langOf(file: VFile): Lang {
   const name = file.path ? path.basename(file.path, '.md') : 'en';
-  return name === 'it' ? 'it' : 'en';
+  return /(^|-)it$/.test(name) ? 'it' : 'en';
 }
 
 export function remarkObsidianWikilinks() {

@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import contentMedia from './src/integrations/content-media';
+import contentGames from './src/integrations/content-games';
 import { remarkPlugins, rehypePlugins, shikiTransformers } from './src/lib/markdown';
 import { SITE, BASE } from './site.config.mjs';
 
@@ -11,7 +12,7 @@ export default defineConfig({
   site: SITE,
   base: BASE,
 
-  integrations: [contentMedia()],
+  integrations: [contentMedia(), contentGames()],
 
   markdown: {
     // Pipeline remark/rehype con i plugin per la sintassi di Obsidian e Code Styler

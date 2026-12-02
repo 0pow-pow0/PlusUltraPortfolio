@@ -8,13 +8,14 @@ color: "#e0529c"
 images:
   card: ./Assets/SplashScreen.png
   header: ./Assets/SplashScreen.png
-tags: [Unity, Upcoming]
+tags: [Unity, Global GameJam, Upcoming]
 
 duration:
   value: 1
   unit: weeks            # days | weeks | months | years
 
 team: 1                # persone nel team: togli il # e metti il numero giusto
+ggj: true              # true = nato a una Global Game Jam (etichetta "🌍 GGJ" sulla card)
 
 # Pulsanti nell'intestazione della pagina (togli il # e metti il link)
 links:

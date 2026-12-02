@@ -1,0 +1,12 @@
+---
+// Pagina per giocare alla build web in italiano:  /it/progetti/<slug>/gioca/
+// Viene generata solo per i progetti che hanno il campo `play` in meta.yaml.
+import PlayView from '../../../../views/PlayView.astro';
+import { getPlayPaths } from '../../../../lib/projects';
+
+export const getStaticPaths = () => getPlayPaths('it');
+
+const { project } = Astro.props;
+---
+
+<PlayView lang="it" project={project} />

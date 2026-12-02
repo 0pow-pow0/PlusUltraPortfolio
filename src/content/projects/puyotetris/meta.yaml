@@ -3,7 +3,7 @@ status: published
 category: Unity
 color: "#e0529c"
 emoji: "🐾"
-tags: [Unity, Solo Dev]
+tags: [Unity, Mobile]
 
 images:
   card: ./Assets/MainMenu.png
@@ -14,8 +14,13 @@ duration:
   unit: days           # days | weeks | months | years
 
 team: 1                # persone nel team: togli il # e metti il numero giusto
+ggj: false              # true = nato a una Global Game Jam (etichetta "🌍 GGJ" sulla card)
 
 # Pulsanti nell'intestazione della pagina (togli il # e metti il link)
 links:
   youtube: https://youtu.be/S9KmJBJlCzI?si=6bX54HP3gA0MAGs5
   github: https://github.com/0pow-pow0/PuyoTetris-Clone
+
+play:
+  src: ./Build
+  aspect: 794/1704

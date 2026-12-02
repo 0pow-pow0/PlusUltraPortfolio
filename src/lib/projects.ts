@@ -62,6 +62,14 @@ export async function getProjectPaths(lang: Lang) {
   return list.map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
 
+/** Per le pagine "gioca": solo i progetti con una build web (campo `play` in meta.yaml). */
+export async function getPlayPaths(lang: Lang) {
+  const list = await getProjectsWithPage(lang);
+  return list
+    .filter((project) => project.meta.play)
+    .map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
 /** Categorie nell'ordine di src/data/categories.yaml, già tradotte. */
 export async function getCategories(lang: Lang) {
   const cats = await getCollection('categories');

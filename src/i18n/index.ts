@@ -58,6 +58,17 @@ export function projectUrl(lang: Lang, slug: string) {
   return withBase(`${prefix(lang)}/${projectsSegment[lang]}/${slug}/`);
 }
 
+/** Nome della pagina "gioca" nell'URL, per lingua. */
+const playSegment: Record<Lang, string> = {
+  en: 'play',
+  it: 'gioca',
+};
+
+/** Indirizzo della pagina dove si gioca alla build web di un progetto. */
+export function playUrl(lang: Lang, slug: string) {
+  return `${projectUrl(lang, slug)}${playSegment[lang]}/`;
+}
+
 /** L'altra lingua rispetto a quella data (con due lingue serve al pulsante EN/IT). */
 export function otherLang(lang: Lang): Lang {
   return lang === 'en' ? 'it' : 'en';

@@ -10,7 +10,7 @@ import '../styles/markdown.css';
 import YouTubeIcon from '../components/icons/YouTubeIcon.astro';
 import GitHubIcon from '../components/icons/GitHubIcon.astro';
 import ProjectOutline from '../components/projects/ProjectOutline.astro';
-import { useTranslations, homeUrl, projectUrl, type Lang } from '../i18n';
+import { useTranslations, homeUrl, projectUrl, playUrl, type Lang } from '../i18n';
 import type { Project } from '../lib/projects';
 import { formatDuration, formatTeam } from '../lib/format';
 
@@ -41,6 +41,8 @@ const stats = [
 ].filter(Boolean) as Array<{ icon: string; label: string; value: string }>;
 
 const { youtube, github, demo } = meta.links;
+// Pulsante "Gioca": compare se in meta.yaml c'è il campo `play` (build web)
+const play = meta.play ? playUrl(lang, project.slug) : undefined;
 const external = { target: '_blank', rel: 'noopener noreferrer' };
 ---
 
@@ -65,7 +67,7 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
         )}
       </div>
 
-      {(stats.length > 0 || youtube || github || demo) && (
+      {(stats.length > 0 || play || youtube || github || demo) && (
         <div class="bottom">
           {stats.length > 0 && (
             <dl class="stats">
@@ -81,8 +83,18 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
             </dl>
           )}
 
-          {(youtube || github || demo) && (
+          {(play || youtube || github || demo) && (
             <div class="links">
+              {play && (
+                <a class="link play" href={play}>
+                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                    <path d="M7 8h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L14.5 13h-5l-1.1 1.8A3 3 0 0 1 3 13v-1a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                    <path d="M8 10.5v3M6.5 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <circle cx="16" cy="11" r="1" fill="currentColor" /><circle cx="17.5" cy="13" r="1" fill="currentColor" />
+                  </svg>
+                  <span>{t.project.play}</span>
+                </a>
+              )}
               {youtube && (
                 <a class="link yt" href={youtube} title={t.project.youtube} aria-label={t.project.youtube} {...external}>
                   <YouTubeIcon size={22} />
@@ -200,6 +212,7 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
   .link.yt:hover, .link.yt:focus-visible { box-shadow: 0 0 0 3px #ff0000, 0 7px 0 #0000001f; }
   .link.gh { background: #24292e; color: #fff; box-shadow: 0 4px 0 #0d1117; }
   .link.demo { background: var(--red); color: #fff; box-shadow: 0 4px 0 var(--red-dark); }
+  .link.play { background: var(--green); color: #fff; box-shadow: 0 4px 0 #1e8a55; }
   /* Immagine della sinossi: orizzontale 15:8 (stessa altezza della vecchia 3:4, 2,5 volte più larga).
      L'immagine occupa tutta la larghezza ed è centrata in verticale, come nelle card della homepage:
      se è più bassa del riquadro si vede il colore del progetto sopra e sotto. */

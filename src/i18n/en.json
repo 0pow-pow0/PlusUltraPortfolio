@@ -7,7 +7,8 @@
     "home": "Home",
     "about": "About me",
     "projects": "Projects",
-    "contact": "Contact"
+    "contact": "Contact",
+    "newsText": "You can now play the games inside the browser! (See games tagged with: \"🕹️ Play\")"
   },
   "hero": {
     "hello": "Hi!",
@@ -39,7 +40,8 @@
     "copied": "Email copied successfully"
   },
   "footer": {
-    "text": "Made with ♥"
+    "text": "Made with ♥",
+    "lastUpdate": "Last update"
   },
   "project": {
     "back": "Back to projects",
@@ -61,7 +63,17 @@
     "outlineExpandAll": "Expand or collapse all",
     "outlineClose": "Close contents",
     "outlineExpand": "Show subsections",
-    "outlineCollapse": "Hide subsections"
+    "outlineCollapse": "Hide subsections",
+    "play": "Play",
+    "playBack": "Back to project",
+    "playFullscreen": "Fullscreen",
+    "playLoading": "The game may take a few seconds to load.",
+    "playDesktop": "Best played on a computer, with keyboard or controller.",
+    "playStart": "Play now",
+    "ggj": "Made at the Global Game Jam",
+    "webBuildBadge": "Web build available: playable in the browser",
+    "docsBadge": "Docs",
+    "docsBadgeLong": "Documentation available"
   },
   "language": {
     "switchTo": "Leggi in italiano",
