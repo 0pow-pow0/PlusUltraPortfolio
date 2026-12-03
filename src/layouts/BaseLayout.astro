@@ -9,6 +9,7 @@ import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { useTranslations, languages, type Lang } from '../i18n';
+import { GOATCOUNTER_CODE } from '../../site.config.mjs';
 // Versione QUADRATA di Deku (512×512, sfondo trasparente): le icone devono essere quadrate
 import siteIcon from '../assets/Deku-icon.png';
 
@@ -41,6 +42,17 @@ const [favicon32, favicon192, appleIcon] = await Promise.all([iconOf(32), iconOf
     <link rel="icon" type="image/png" sizes="32x32" href={favicon32.src} />
     <link rel="icon" type="image/png" sizes="192x192" href={favicon192.src} />
     <link rel="apple-touch-icon" href={appleIcon.src} />
+    {
+      /* Statistiche delle visite: solo nel sito pubblicato e solo se il code è impostato (site.config.mjs) */
+      import.meta.env.PROD && GOATCOUNTER_CODE && (
+        <script
+          is:inline
+          async
+          data-goatcounter={`https://${GOATCOUNTER_CODE}.goatcounter.com/count`}
+          src="https://gc.zgo.at/count.js"
+        ></script>
+      )
+    }
     {Object.keys(languages).map((l) => (
       <link rel="alternate" hreflang={l} href={alternates[l as Lang]} />
     ))}
